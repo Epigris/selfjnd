@@ -14,7 +14,8 @@ Profil écran -> Couleur de référence -> Profil utilisateur -> Session
 ### Espace colorimétrique
 L'espace absolu utilisé est l'espace LMS Smith-Pokorny. On l'exploite pour définir un espace MacLeod-Boynton individualisé dans lequel les calculs sont effectués et les résultats rapportés à l'utilisateur.
 
-### Mesures et calibration
+### Mesures et calibration
+
 Dans ce projet, on ne demande pas à l'utilisateur d'appliquer un profil ICC : le logiciel calibre lui-même ses sorties afin d'afficher les stimuli cibles.
 
 Tous les paramètres utiles à cette calibration peuvent être rentrés manuellement.
