@@ -1,0 +1,104 @@
+# Paramètres et notations du projet SelfJND
+
+Pour chaque paramètre, on donne sa notation mathématiques LaTeX utilisé dans `specification.md`, sa notation dans Python, l'espace dans lequel il appartient, l'unité s'il y en a une, le niveau du paramètre et si le choix du niveau est définitif, le prior
+
+## Niveau d'un paramètre incertain
+
+Pour réduire les calculs et accélérer la convergence de l'inférence, on classe les paramètres incertains en trois niveaux d'importance.
+
+- A : Inféré conjointement dans la vraisemblance, mis à jour par les essais de l'utilisateur
+- B : Tiré dans son a priori, mais sans mise à jour
+- C : Fixé et documenté
+
+Dans le code-source du logiciel, les paramètres de niveau C sont vus comme des paramètres de niveau B dont la loi a priori est une masse de Dirac.
+
+## Paramètres incertains
+
+Tous les paramètre de cette section sont des paramètres qui méritent d'être au niveau A ou B dans un monde où le temps de calcul est nul et où l'utilisateur peut faire une infinité d'essais.
+
+### Couleur de référence
+
+Composantes de la couleur de référence : $`V_R^{ref}`$ `value_red_reference`, $`V_G^{ref}`$ `value_green_reference` et $`V_B^{ref}`$ `value_blue_reference` des entiers entre 0 et 255, niveau C [définitif]
+
+### Profil écran
+
+Primaires dans le diagramme xy CIE1931, niveau B [définitif]
+- Canal rouge : $`x_R`$ `x_red` et $`y_R`$ `y_red`
+- Canal vert : $`x_G`$ `x_green` et $`y_G`$ `y_green`
+- Canal bleu : $`x_B`$ `x_blue` et $`y_B`$ `y_blue`
+- Point blanc : $`x_W`$ `x_white` et $`y_W`$ `y_white`
+
+Gammas, strictement positifs, niveau B [définitif]
+- Canal rouge : $`\gamma_R`$ `gamma_red`
+- Canal vert : $`\gamma_G`$ `gamma_green`
+- Canal bleu : $`\gamma_B`$ `gamma_blue`
+
+Luminance, niveau B [peut-être C si ça n'influence pas trop l'incertitudes des quantités d'intérêts]
+- Luminance du blanc : $`L_{blanc}`$ `luminance_white`, strictement positif, en cd/m2 ; attention, dans le modèle, ce paramètre n'intervient pas dans la vraisemblance.
+- Contraste blanc/noir : $`C_{blanc/noir}`$ `contrast_white_black`, strictement plus grand que 1
+
+Géométrie, niveau C [définitif]
+- Résolution de l'écran : $`resolution`$ `resolution`, strictement positif, en (px physiques)/cm
+
+[Il manque tous les prior à définir, dépend de si la mesure vient d'une caractérisation, de l'EDID, etc. Par défaut on peut partir sur gamma = 2.2, sRGB, D65, luminance blanc à 200cd/m2 et constraste 1000, resolution 56 px/cm,]
+
+### Profil utilisateur
+
+Paramètre du plan d'isoluminance individuel : $`a`$ `a_isoluminance`, strictement positif, niveau B [peut-être C mais il faut des bonnes raisons], [manque le prior]
+
+Distance à l'écran : $`distance`$ `distance`, strictement positif, en cm, niveau C [définitif], [valeur par défaut 57 cm ?]
+
+### Paramètres psychophysique
+
+Taux de lapse : $`\lambda`$ `lapse_rate`, dans $`]0,3/4[`$, niveau B [peut-être niveau A, mais il faut faire un Psi marginal], [manque le prior]  
+Pente de la fonction psychométrique : $`\beta`$ `slope`, strictement positif, niveau B [peut-être niveau C], [manque le prior]
+
+### Paramètres de l'ellipses
+
+Paramètre de taille : $`s`$ `s_ellipse`, réel, niveau A [définitif], [prior à définir sur des données réelles]
+
+Paramètre géométrique 1 : $`u`$ `u_ellipse`, réel, niveau A [définitif], [prior à définir, mais centré en 0]
+
+Paramètre géométrique 2 : $`v`$ `v_ellipse`, réel, niveau A [définitif], [prior à définir, mais centré en 0]
+
+## Paramètres certains
+
+Les paramètres de cette section ne doivent pas être confondus avec des paramètres de niveau C. Ce sont des paramètres fixés à l'avance, sans incertitude, et ne dépendent pas des limites de la machine et de l'utilisateur.
+
+Constantes de normalisation sur l'axe $`L-M`$ individuel : $`k_{L-M}`$ `k_LM`, strictement positif [à définir, peut-être 1]  
+Constantes de normalisation sur l'axe $`S`$ individuel : $`k_S`$ `k_S`, strictement positif [à définir, peut-être 0.1]  
+Constantes de normalisation sur l'axe de luminance individuel : $`k_{lum}`$ `k_lum`, strictement positif [à définir, peut-être 1]
+
+## Paramètres numériques
+
+Bruit de luminance : $`A`$ `noise_amplitude`, positif [à définir, à relier à la marge au bord du gamut $`\mu`$]
+
+Nombre de tirages de $`\eta`$ hors ligne : $`N_\eta`$ `n_eta`, entier strictement positif [à définir]
+
+Nombre de particules par tirage de $`\eta`$ : $`N_\phi`$ `n_phi`, entier strictement positif [à définir, de l'ordre de 2000?]
+
+Taux seuil de l'ESS : $`\tau_{ESS}`$ `ess_threshold_ratio`, réel dans $`]0,1]`$ [à définir, typiquement 0.5]
+
+Nombre de pas de Metropolis-Hastings par déplacement : $`N_{MCMC}`$ `n_mcmc_steps`, entier strictement positif [à définir, de l'ordre de 5]
+
+Facteur d'échelle de la covariance de proposition : $`c_{prop}`$ `proposal_scale`, strictement positif [à définir, typiquement 2.38^2/3 pour la dimension 3]
+
+Régularisation de la covariance de proposition : $`\delta`$ `covariance_jitter`, positif [à définir, de l'ordre de e-8]
+
+Nombre de directions candidates : $`N_{dir}`$ `psi_n_directions`, entier strictement positif [à définir, de l'ordre de 24]
+
+Nombre de rayons candidats par direction : $`N_{rad}`$ `psi_n_radii`, entier strictement positif [à définir, de l'ordre de 12]
+
+Facteur de rayon minimal : $`\kappa_{min}`$ `psi_radius_factor_min`, strictement positif [à définir, de l'ordre de 0.25]
+
+Facteur de rayon maximal : $`\kappa_{max}`$ `psi_radius_factor_max`, strictement plus grand que $`\kappa_{min}`$ [à définir, de l'ordre de 4]
+
+Marge de gamut : $`\mu`$ `psi_gamut_margin`, dans $`[0,1/2[`$ [à définir, à relier à l'amplitude du bruit $`A`$]
+
+Nombre de particules pour le calcul de Psi : $`N_{Psi}`$ `psi_n_particles`, entier entre 1 et $`N_\phi`$ [à définir, par défaut $`N_\phi`$]
+
+Taux de sondes aléatoires : $`p_{alea}`$ `psi_random_probe_rate`, réel dans $`[0,1]`$ [à définir, de l'ordre de 0.1]
+
+Nombre d'essais initiaux où la sonde doit être aléatoire : $`N_{init}`$ `psi_n_initial_random`, entier positif [à définir, peut-être 0]
+
+
