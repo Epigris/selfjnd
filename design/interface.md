@@ -32,6 +32,7 @@ Dans ListesP, à côté du nom de chaque élément d'une liste, sauf les session
 Dans ListesP, une ligne + à la fin de chaque liste déroulée (par convention, la liste des profils écrans est toujours déroulée) permet de créé un nouvel élément dans cette liste avec les paramètres par défaut, des métadonnées, et un nom qui suit la logique `ecran1`, `ecran2`, etc. dès que le nom n'est pas déjà utilisé dans le logiciel : on prend le plus petit numéro libre. Idem pour `couleur1`, `utilisateur1` et `session1`. Les caractères utilisés doivent être des caractères autorisés pour les noms de fichiers : on va forcer les caractères alphanumériques et quelques caractères spéciaux. Ensuite, la page principale se rafraichit.
 
 #### DonnéesP
+
 DonnéesP permet d'interragir avec les données.
 
 Dans ListesP, quand on crée ou qu'on clique sur un élément, DonnéesP se remplit des informations relatives à cet élément avec une description très brèves des distribution des paramètres sous le format `mediane -(mediane-q5)/+(q95-mediane)` ou `mediane ÷(med/q5)/×(q95/med)`, [précision décimale à décider], quitte à écrire 0 quand ce sont des paramètres sans incertitudes, ou extrêmement proche d'être sans incertitudes. Prendre une convention cohérente s'il y a une division par 0.
@@ -57,7 +58,7 @@ Dans DonnéesP, si c'est une session
 - Il est indiqué si la session est dans état "incertitudes non propagées", quand une modification de ModificationP change les incertitudes, ou quand de nouvelles données de session sont apparues. Si les incertitudes affichées pour une session sont à jour, l'état de la session est "incertitude propagées". Peu importe l'état de la session, un bouton permet de mettre à jour les incertitudes avec une barre de progression qui apparaît dans une nouvelle fenêtre : on ne peut rien modifier quand les incertitudes sont propagés ; prise en compte de l'échec, c'est-à-dire que les données avant recalcul sont dupliquées pour être restitué en cas d'échec et une fenêtre d'erreur explique les problèmes rencontrés.
 - La version allégée des incertitudes propagés en ligne ne sont jamais rapportés hors ligne ni stockée hors ligne, elles ne servent que pendant le session. Elles sont entièrement recalculées si on continue une session déjà existante.
 
-## Pendant une session
+## Pendant une session
 
 On peut quitter la session à tout moment, mais les incertitudes ne doivent pas être automatiquement propagées : l'état de la session devient "incertitudes non propagées".
 
