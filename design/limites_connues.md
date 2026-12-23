@@ -4,7 +4,7 @@ Les limites sont classés par thèmes, puis par ordre d'importance.
 
 ## Limites liées au modèle colorimétrique
 
-- L'espace LMS Smith-Pokorny n'est pas définie sur l'espace XYZ CIE 1931, mais sur sa version corrigée par Judd et Vos. Faute de savoir prendre en charge le spectre lumineux, le modèle commet une erreur qu'il ne sait pas quantifier. L'erreur commise apparaît surtout dans les courtes longueurs d'ondes. Il aurait été aussi possible d'utiliser une matrice de conversion cohérente avec CIE 1931, ce qui ne fait que déplacer le problème.
+- L'espace LMS Smith-Pokorny n'est pas défini sur l'espace XYZ CIE 1931, mais sur sa version corrigée par Judd et Vos. Faute de savoir prendre en charge le spectre lumineux, le modèle applique une correction approchée et commet une erreur qu'il ne sait pas quantifier. L'erreur commise apparaît surtout dans les courtes longueurs d'onde.
 
 - À couleur de référence fixée, on ne peut pas comparer les résultats des sessions faites par un même utilisateur sur des écrans différents, même s'ils sont parfaitement caractérisés. En effet, le logiciel ne supporte pas la caractérisation de l'écran en terme de spectre lumineux. En conséquence, il est naturel de considérer que la valeur $`a`$ mesurée dépend toujours de l'écran, ce qui justifie la chaîne de dépendance fixée dans [`livrable.md`](livrable.md).
 
