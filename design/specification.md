@@ -85,8 +85,6 @@ On remarque que seul le point copunctal protan dépend de $`w`$. Sa représentat
 
 Plaquettes : disque de diamètre 4° de champ de vision au centre de l'écran (hypothèse petits angles : $`pixels = resolution \times distance \times \theta`$)
 
-Tout l'aléa de la géométrie des plaquettes est régi par une graine aléatoire fixée avant le début de la session. Cette graine permet de reproduire les essais, notamment pendant un éventuel recalcul des incertitudes.
-
 Pseudo-code de la construction d'un disque :
 - masque du disque = $`x^2+y^2 \le 1`$
 - masque du motif = intersection de $`x^2+y^2 \in [0.4^2;0.8^2]`$ et un des quadrants délimités par $`x^2=y^2`$ tiré uniformément
@@ -342,7 +340,28 @@ Le total est $`O(N_{dir} N_{rad} + B_{Psi} N_{Psi} + n)`$.
 
 ## Gestion des graines aléatoires
 
-[à rédiger. Dire qu'est-ce qui dépend de quel flux aléatoire. Le critère essentiel est la reproductibilité, l'utilisateur doit connaître toute la graine et ses sous-graines]
+Le seul critère utile est la reproductibilité. Chaque session dispose d'une graine racine $`\zeta`$. Un numéro de réplique $`R`$ ne sert que pour les tirages de l'inférence hors ligne et peut aussi être changé.
+
+### Dérivation des sous-graines
+
+La sous-graine d'un flux est l'entier formé par les 128 premiers bits, bit de poids fort en premier, du SHA-256 du texte ASCII `SelfJND/1/<racine>/<usage>/<indices>` où :
+- `1` est la version de la règle de dérivation décrite dans ce document
+- les entiers sont écrits en base 10 sans zéro initial
+- les indices sont séparés par `/`, dans l'ordre du tableau ci-dessous ; s'il n'y a pas d'indice, le texte s'arrête après l'usage, sans `/` final
+
+### Liste des flux
+
+Pour chaque flux, on donne l'usage suivi de l'indice ainsi que la description des tirages associés
+
+- `quadrant` ; $`n`$ ; quadrant du motif
+- `dots` ; $`n`$ ; centres des pastilles puis bruit de luminance
+- `psi-particules` ; $`n`$ ; rééchantillonnage des $`N_{Psi}`$ particules
+- `psi-choice` ; $`n`$ ; choix uniforme dans $`\mathcal C_n`$ et départage des égalités [attention, par convention on doit choisir un tri de C_n, par exemple ordre lexicographique]
+- `online` ; aucun ; $`\phi_j`$ initiaux, rééchantillonnages, Metropolis-Hastings
+- `eta` ; $`R`$, $`i`$ ; $`\eta_i`$ acceptés et rejetés
+- `offline` ; $`R`$, $`i`$ ; $`\phi_{i,j}`$ initiaux, rééchantillonnages, Metropolis-Hastings
+- `plot` ; aucun ; échantillon de $`(\eta,\phi)`$ dans la représentation graphique
+- `simulated_response` ; $`n`$ ; réponse d'un observateur simulé [à venir pour les étapes de validation]
 
 ## Références
 
