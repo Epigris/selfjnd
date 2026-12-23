@@ -28,7 +28,7 @@ Un paramètre peut changer de niveau pendant la conception. Plus il y a de param
 
 ## Choses à faire tout de suite
 
-- valeurs nominales et a priori
-- Constantes k de normalisation des axes
-- Loi de l'amplitude, et lien entre mu et A
 - Produire le prototype v0
+- valeurs nominales et a priori documentés
+- Constantes k de normalisation des axes documentés
+- Loi de l'amplitude, et lien entre mu et A justifiés
