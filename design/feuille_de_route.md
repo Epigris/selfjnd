@@ -28,7 +28,6 @@ Un paramètre peut changer de niveau pendant la conception. Plus il y a de param
 
 ## Choses à faire tout de suite
 
-- matrice XYZ -> LMS
 - valeurs nominales et a priori
 - Constantes k de normalisation des axes
 - Loi de l'amplitude, et lien entre mu et A
