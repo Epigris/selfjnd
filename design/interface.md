@@ -72,6 +72,6 @@ D'abord on tire un échantillon d'une centaine de paramètres $`\eta`$ et $`\phi
 
 - Le point copunctal deutan est tracé en opaque, ainsi que le point copunctal protan nominal. Les lignes de confusion reliant l'origine avec les points copunctaux deutan, tritan, et protan nominal sont tracées en opaque. Les points copunctaux protan échantillonnés sont tracés en transparence. Les lignes de confusion reliant l'origine avec le point copunctal protan échantillonné associé sont tracées en transparence.
 
-- Le gamut isoluminant nominal de l'écran est tracé en opaque. Les gamuts isoluminants d'écrans échantillonnés sont tracés en transparence. Pour chaque gamut isoluminant, on ne trace que le polyèdre de la frontière.
+- Le gamut isoluminant nominal de l'écran est tracé en opaque. Les gamuts isoluminants d'écrans échantillonnés sont tracés en transparence. Pour chaque gamut isoluminant, on ne trace que le polygone de la frontière.
 
 - On place les points correspondant aux sondes de la session. Un symbole signifie que la réponse est correcte et un autre symbole signifie que la réponse est incorrecte.
