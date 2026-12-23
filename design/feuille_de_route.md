@@ -2,19 +2,19 @@
 
 ## Documents
 
-- `livrable.md` : une page maximum ; décrit les objectifs du logiciel à distribuer ; quantités d'intérêts
+- [`livrable.md`](livrable.md) : une page maximum ; décrit les objectifs du logiciel à distribuer ; quantités d'intérêts
 
 - `journal_des_decisions.md` : liste au fur et à mesure les choix auquel on fait face seulement après la v0 ; contexte, options, décision, raison, raison du déclenchement d'une réouverture
 
-- `limites_connues.md` : ce qu'on sait faux ou non mesuré
+- [`limites_connues.md`](limites_connues.md) : ce qu'on sait faux ou non mesuré
 
-- `parametres_notations.md` : liste les paramètres incertains, unités, a priori, niveau A/B/C, statut (provisoire, vérifié par simulation, etc)
+- [`parametres_notations.md`](parametres_notations.md) : liste les paramètres incertains, unités, a priori, niveau A/B/C, statut (provisoire, vérifié par simulation, etc)
 
-- `interface.md` : décrit le comportement minimal de l'interface du logiciel
+- [`interface.md`](interface.md) : décrit le comportement minimal de l'interface du logiciel
 
 - `feuille_de_route.md` : trame à suivre pour la conception du logiciel
 
-- `specification.md` : description rigoureuse du modèle sans se justifier, équations, pseudo-code
+- [`specification.md`](specification.md) : description rigoureuse du modèle sans se justifier, équations, pseudo-code
     
 ## Niveau des paramètres
 
@@ -28,10 +28,9 @@ Un paramètre peut changer de niveau pendant la conception. Plus il y a de param
 
 ## Choses à faire tout de suite
 
-- Remplir la section Gestion des graines aléatoires de la spec
+- Remplir la section Gestion des graines aléatoires de la [spec](specification.md#gestion-des-graines-aléatoires)
 - matrice XYZ -> LMS
 - valeurs nominales et a priori
 - Constantes k de normalisation des axes
 - Loi de l'amplitude, et lien entre mu et A
 - Produire le prototype v0
-
