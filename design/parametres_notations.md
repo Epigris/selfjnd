@@ -83,7 +83,7 @@ Nombre de pas de Metropolis-Hastings par déplacement : $`N_{MCMC}`$ `n_mcmc_ste
 
 Facteur d'échelle de la covariance de proposition : $`c_{prop}`$ `proposal_scale`, strictement positif [à définir, typiquement 2.38^2/3 pour la dimension 3]
 
-Régularisation de la covariance de proposition : $`\delta`$ `covariance_jitter`, positif [à définir, de l'ordre de e-8]
+Régularisation de la covariance de proposition : $`\delta`$ `covariance_jitter`, positif [à définir, de l'ordre de 1e-8]
 
 Nombre de directions candidates : $`N_{dir}`$ `psi_n_directions`, entier strictement positif [à définir, de l'ordre de 24]
 
