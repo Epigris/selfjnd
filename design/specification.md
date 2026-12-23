@@ -148,7 +148,7 @@ avec $`p(\phi \mid \mathcal D, \eta) = \frac 1Z p(\phi)\mathcal L(\mathcal D \mi
 L'algorithme utilisé appartient à la famille des algorithmes Monte-Carlo séquentiel. Pour approximer la distribution coupée, il s'agit de fixer des tirages de $`N_\eta`$ paramètres $`\eta_i`$ puis de mettre à jour les poids de $`N_\phi`$ particules pour le paramètre $`\phi`$ pour chaque $`i`$, avec un système de rajeunissement des particules quand les poids sont trop dégénérés comprenant un rééchantillonage et des pas de Metropolis-Hastings.
 
 L'algorithme sera employés dans deux modes d'utilisation.
-- Le mode en ligne, c'est-à-dire pendant une session, fait tourner l'algorithme avec $`N_\eta = 1`$ sur la valeur nominale $`\eta_1 = \hat \eta`$. Cette version allégée est celle utilisée pour la procédure Psi.
+- Le mode en ligne, c'est-à-dire pendant une session, fait tourner l'algorithme avec $`N_\eta = 1`$ sur la valeur nominale $`{\eta_1 = \hat \eta}`$. Cette version allégée est celle utilisée pour la procédure Psi.
 - Le mode hors ligne, c'est-à-dire en dehors d'une session, rejoue les $`N`$ essais de la session enregistrés pour chacun des $`N_\eta`$ tirages. Cette version complète est celle utilisée pour inférer toutes les incertitudes.
 
 #### État de l'algorithme
@@ -162,7 +162,7 @@ Pour chaque $`i \in \{1,\dots,N_\eta\}`$, l'état contient :
 #### Initialisation
 
 Pour chaque $`i \in \{1,\dots,N_\eta\}`$ :
-- On tire $`\eta_i \sim p(\eta)`$, sauf dans la version en ligne où on fixe $`N_\eta = 1`$ et $`\eta_1 = \hat \eta`$. [décrire les raisons de rejetter un tirage $`i`$, par exemple primaires alignés ou sortie du locus. Peut-être trouver des critères de refus de la session, par exemple si il y a trop de rejet ?]
+- On tire $`\eta_i \sim p(\eta)`$, sauf dans la version en ligne où on fixe $`N_\eta = 1`$ et $`{\eta_1 = \hat \eta}`$. [décrire les raisons de rejetter un tirage $`i`$, par exemple primaires alignés ou sortie du locus. Peut-être trouver des critères de refus de la session, par exemple si il y a trop de rejet ?]
 - On tire $`\phi_{i,j}`$ selon $`p(\phi)`$
 - On pose $`\log w_{i,j} = -\log N_\phi`$ et $`\Lambda_{i,j}=0`$
 
@@ -196,15 +196,15 @@ Pour chaque $`i \in \{1,\dots,N_\eta\}`$ :
 
 Pour toute fonction réelle ou vectorielle $`f`$ mesurable de $`(\eta,\phi)`$, la question est de savoir estimer $`\mathbb E_{cut}[f] = \mathbb E[\mathbb E[f(\eta,\phi) \mid \mathcal D, \eta]] = \int \int f(\eta,\phi)p(\eta)p(\phi \mid \mathcal D,\eta)d\phi d\eta = \int p(\eta) m(\eta) d\eta`$ avec $`m(\eta) = \mathbb E[f(\eta,\phi) \mid \mathcal D, \eta]`$
 
-Il suffit de considérer $`\hat{\mathbb E}[f] = \sum_{i=1}^{N_\eta} \sum_{j=1}^{N_\phi} W_{i,j} f(\eta_i,\phi_{i,j})=\frac 1{N_\eta} \sum_{i=1}^{N_\eta} \hat m_i`$ où $`\hat m_i = \sum_{j=1}^{N_\phi} w_{i,j} f(\eta_i,\phi_{i,j})`$ estime $`m(\eta_i)`$.
+Il suffit de considérer $`{\hat{\mathbb E}[f] = \sum_{i=1}^{N_\eta} \sum_{j=1}^{N_\phi} W_{i,j} f(\eta_i,\phi_{i,j})=\frac 1{N_\eta} \sum_{i=1}^{N_\eta} \hat m_i}`$ où $`{\hat m_i = \sum_{j=1}^{N_\phi} w_{i,j} f(\eta_i,\phi_{i,j})}`$ estime $`m(\eta_i)`$.
 
 En particulier, pour estimer le quantile pondéré au niveau $`q`$ de $`f(\eta,\phi)`$ à valeurs réelles, on trie les valeurs $`f(\eta_i,\phi_{i,j})`$ dans l'ordre croissant et on cumule les poids $`W`$ correspondants. Puis, on retient la première valeur dont le poids cumulé dépasse ou égale $`q`$.
 
-On admet que $`\hat{\mathbb E}[f]`$ converge vers $`\mathbb E_{cut}[f]`$ quand $`N_\eta`$ et $`N_\phi`$ tendent vers l'infini. [le justifier, au moins renvoyer à la référence]
+On admet que $`{\hat{\mathbb E}[f]}`$ converge vers $`\mathbb E_{cut}[f]`$ quand $`N_\eta`$ et $`N_\phi`$ tendent vers l'infini. [le justifier, au moins renvoyer à la référence]
 
 L'estimateur $`\hat m_i`$ de $`m(\eta_i)`$ est de biais $`O(1/N_\phi)`$ [le justifier, au moins renvoyer à la référence]
 
-L'erreur commise dans l'estimation de $`\mathbb E_{cut}[f]`$ par $`\hat{\mathbb E}[f]`$ se décompose en sommant les deux erreurs suivantes.
+L'erreur commise dans l'estimation de $`\mathbb E_{cut}[f]`$ par $`{\hat{\mathbb E}[f]}`$ se décompose en sommant les deux erreurs suivantes.
 - L'erreur inter-$`\eta`$ qui vaut approximativement $`\mathrm{Var}_{p(\eta)}[m(\eta)]/N_\eta`$ dont on estime le numérateur par la variance empirique des $`\hat m_i`$ [le justifier, au moins renvoyer à la référence]
 - L'erreur intra-$`\eta`$ qui vaut approximativement $`\frac 1{N^2_\eta} \sum_i \frac {\mathrm{Var}[f \mid \mathcal D, \eta_i]}{ESS_i}`$ [le justifier, au moins renvoyer à la référence]
 
@@ -212,9 +212,9 @@ L'erreur commise dans l'estimation de $`\mathbb E_{cut}[f]`$ par $`\hat{\mathbb 
 
 La procédure Psi choisit la sonde demandée $`x'^{dem}_n`$ à chaque essai $`n`$ dans l'espace $`MB_{ind}`$ nominal. Une fraction $`p_{alea}`$ des sondes est tirée au hasard parmi les candidates au lieu d'être choisie par Psi.
 Le code RGB envoyé à l'écran est $`V_n = Q\circ T_{\hat \eta}^{-1}\circ \iota(x'^{dem}_n) = Q\circ \Gamma_{\hat \eta}^{-1} \circ G_{\hat \eta}^{-1}\circ \iota(x'^{dem}_n)`$.
-La mise à jour en ligne n'utilise pas $`x'^{dem}_n`$ mais $`x'_n(\hat \eta) = \Pi \circ T_{\hat \eta}(V_n)`$ pour estimer la couleur vraiment affichée à l'écran.
+La mise à jour en ligne n'utilise pas $`x'^{dem}_n`$ mais $`{x'_n(\hat \eta) = \Pi \circ T_{\hat \eta}(V_n)}`$ pour estimer la couleur vraiment affichée à l'écran.
 
-La procédure Psi utilise uniquement la propogation des incertitudes dans sa version allégée, où $`N_\eta = 1`$ et $`\eta_1 = \hat \eta`$. On note donc simplement $`\phi_j`$ et $`w_j`$ les particules et les poids de cet état.
+La procédure Psi utilise uniquement la propogation des incertitudes dans sa version allégée, où $`N_\eta = 1`$ et $`{\eta_1 = \hat \eta}`$. On note donc simplement $`\phi_j`$ et $`w_j`$ les particules et les poids de cet état.
 
 ### Construction des candidates à l'essai $`n`$
 
@@ -223,9 +223,9 @@ La procédure Psi utilise uniquement la propogation des incertitudes dans sa ver
 - On calcule la moyenne pondérée $`\bar \phi = \sum_j w_j \phi_j`$ et on pose $`\hat \Sigma = \Sigma(\bar \phi)`$.
 - Pour chaque direction, on calcule le rayon de l'ellipse estimée $`\hat \rho_k = 1/\sqrt{e_{\theta_k}^\top \hat \Sigma^{-1} e_{\theta_k} }`$.
 - Pour chaque couple $`(k,l)`$ :
-    - On pose $`r_{k,l} = \kappa_l \hat \rho_k`$ tronqué par la limite du gamut $`r^{max}_{\theta_k}`$, et on pose $`x'^{dem}_{k,l} = r_{k,l} e_{\theta_k}`$
+    - On pose $`{r_{k,l} = \kappa_l \hat \rho_k}`$ tronqué par la limite du gamut $`r^{max}_{\theta_k}`$, et on pose $`x'^{dem}_{k,l} = r_{k,l} e_{\theta_k}`$
     - On calcule $`V_{k,l} = Q\circ T_{\hat \eta}^{-1}\circ \iota(x'^{dem}_{k,l})`$
-    - On calcule la sonde affichée $`x'_{k,l} = \Pi \circ T_{\hat \eta}(V_{k,l})`$
+    - On calcule la sonde affichée $`{x'_{k,l} = \Pi \circ T_{\hat \eta}(V_{k,l})}`$
 - On retire les candidates dont $`V_{k,l}`$ est égal à $`(V_R^{ref}, V_G^{ref}, V_B^{ref})`$
 - On fusionne les candidates de même $`V_{k,l}`$ en gardant le plus petit $`\kappa`$. On note $`\mathcal C_n`$ l'ensemble obtenu.
 
@@ -234,7 +234,7 @@ La procédure Psi utilise uniquement la propogation des incertitudes dans sa ver
 - Si $`N_{Psi} < N_\phi`$, on tire $`N_{Psi}`$ particules par rééchantillonnage systématique (comme décrit plus haut) et on leur donne des poids $`1/N_{Psi}`$. Elles servent seulement à ce calcul : l'état de l'algorithme de propagation n'est pas modifié.
 - On note $`h(p) = -p\log_2 p - (1-p)\log_2(1-p)`$ l'entropie binaire.
 - On précalcule $`\Sigma(\phi_j)^{-1}`$ pour toutes les particules, une fois par essai.
-- Pour toute candidate $`c \in \mathcal C_n`$ et toute particule $`j`$, on calcule $`p_{j,c} = \psi_{\hat \eta}(d_{j,c})`$ avec $`d_{j,c} = \sqrt{x'^\top_c \Sigma(\phi_j)^{-1} x'_c}`$.
+- Pour toute candidate $`c \in \mathcal C_n`$ et toute particule $`j`$, on calcule $`{p_{j,c} = \psi_{\hat \eta}(d_{j,c})}`$ avec $`d_{j,c} = \sqrt{x'^\top_c \Sigma(\phi_j)^{-1} x'_c}`$.
 - On calcule la probabilité prédictive de réponse correcte $`\bar p_c = \sum_j w_j p_{j,c}`$.
 - On calcule l'information mutuelle entre la réponse et $`\phi`$ : $`I_c = h(\bar p_c) - \sum_j w_j h(p_{j,c})`$.
 
@@ -243,7 +243,7 @@ La procédure Psi utilise uniquement la propogation des incertitudes dans sa ver
 - On tire $`U \sim \mathcal U([0,1[)`$.
 - Si $`n \le N_{init}`$ ou $`U < p_{alea}`$, on choisit $`c`$ uniformément dans $`\mathcal C_n`$.
 - Sinon, on choisit $`c`$ qui maximise $`I_c`$. En cas d'égalité, on départage uniformément.
-- On pose $`x'^{dem}_n = x'^{dem}_c`$. On envoie $`V_n = V_c`$ à l'écran et on transmet $`x'_n(\hat \eta) = x'_c`$ à la mise à jour en ligne.
+- On pose $`x'^{dem}_n = x'^{dem}_c`$. On envoie $`V_n = V_c`$ à l'écran et on transmet $`{x'_n(\hat \eta) = x'_c}`$ à la mise à jour en ligne.
 
 ### Journal de la procédure Psi
 
