@@ -1,6 +1,6 @@
 # Paramètres et notations du projet SelfJND
 
-Pour chaque paramètre, on donne sa notation mathématiques LaTeX utilisé dans [`specification.md`](specification.md), sa notation dans Python, l'espace dans lequel il appartient, l'unité s'il y en a une, le niveau du paramètre et si le choix du niveau est définitif, le prior
+Pour chaque paramètre, on donne sa notation mathématique LaTeX utilisée dans [`specification.md`](specification.md), sa notation dans Python, l'espace auquel il appartient, l'unité s'il y en a une, le niveau du paramètre et si le choix du niveau est définitif, le prior
 
 ## Niveau d'un paramètre incertain
 
@@ -10,11 +10,11 @@ Pour réduire les calculs et accélérer la convergence de l'inférence, on clas
 - B : Tiré dans son a priori, mais sans mise à jour
 - C : Fixé et documenté
 
-Dans le code-source du logiciel, les paramètres de niveau C sont vus comme des paramètres de niveau B dont la loi a priori est une masse de Dirac.
+Dans le code source du logiciel, les paramètres de niveau C sont vus comme des paramètres de niveau B dont la loi a priori est une masse de Dirac.
 
 ## Paramètres incertains
 
-Tous les paramètre de cette section sont des paramètres qui méritent d'être au niveau A ou B dans un monde où le temps de calcul est nul et où l'utilisateur peut faire une infinité d'essais.
+Tous les paramètres de cette section sont des paramètres qui méritent d'être au niveau A ou B dans un monde où le temps de calcul est nul et où l'utilisateur peut faire une infinité d'essais.
 
 ### Couleur de référence
 
@@ -33,27 +33,27 @@ Gammas, strictement positifs, niveau B [définitif]
 - Canal vert : $`\gamma_G`$ `gamma_green`
 - Canal bleu : $`\gamma_B`$ `gamma_blue`
 
-Luminance, niveau B [peut-être C si ça n'influence pas trop l'incertitudes des quantités d'intérêts]
+Luminance, niveau B [peut-être C si ça n'influence pas trop l'incertitude des quantités d'intérêt]
 - Luminance du blanc : $`L_{blanc}`$ `luminance_white`, strictement positif, en cd/m2 ; attention, dans le modèle, ce paramètre n'intervient pas dans la vraisemblance.
 - Contraste blanc/noir : $`C_{blanc/noir}`$ `contrast_white_black`, strictement plus grand que 1
 
 Géométrie, niveau C [définitif]
 - Résolution de l'écran : $`resolution`$ `resolution`, strictement positif, en (px physiques)/cm
 
-[Il manque tous les prior à définir, dépend de si la mesure vient d'une caractérisation, de l'EDID, etc. Par défaut on peut partir sur gamma = 2.2, sRGB, D65, luminance blanc à 200cd/m2 et constraste 1000, resolution 56 px/cm,]
+[Il manque tous les priors à définir, dépend de si la mesure vient d'une caractérisation, de l'EDID, etc. Par défaut on peut partir sur gamma = 2.2, sRGB, D65, luminance blanc à 200cd/m2 et contraste 1000, résolution 56 px/cm]
 
 ### Profil utilisateur
 
-Paramètre du plan d'isoluminance individuel : $`a`$ `a_isoluminance`, strictement positif, niveau B [peut-être C mais il faut des bonnes raisons], [manque le prior]
+Paramètre du plan d'isoluminance individuel : $`a`$ `a_isoluminance`, strictement positif, niveau B [peut-être C mais il faut de bonnes raisons], [manque le prior]
 
 Distance à l'écran : $`distance`$ `distance`, strictement positif, en cm, niveau C [définitif], [valeur par défaut 57 cm ?]
 
-### Paramètres psychophysique
+### Paramètres psychophysiques
 
 Taux de lapse : $`\lambda`$ `lapse_rate`, dans $`]0,3/4[`$, niveau B [peut-être niveau A, mais il faut faire un Psi marginal], [manque le prior]  
 Pente de la fonction psychométrique : $`\beta`$ `slope`, strictement positif, niveau B [peut-être niveau C], [manque le prior]
 
-### Paramètres de l'ellipses
+### Paramètres de l'ellipse
 
 Paramètre de taille : $`s`$ `s_ellipse`, réel, niveau A [définitif], [prior à définir sur des données réelles]
 
@@ -65,9 +65,9 @@ Paramètre géométrique 2 : $`v`$ `v_ellipse`, réel, niveau A [définitif], [p
 
 Les paramètres de cette section ne doivent pas être confondus avec des paramètres de niveau C. Ce sont des paramètres fixés à l'avance, sans incertitude, et ne dépendent pas des limites de la machine et de l'utilisateur.
 
-Constantes de normalisation sur l'axe $`L-M`$ individuel : $`k_{L-M}`$ `k_LM`, strictement positif [à définir, peut-être 1]  
-Constantes de normalisation sur l'axe $`S`$ individuel : $`k_S`$ `k_S`, strictement positif [à définir, peut-être 0.1]  
-Constantes de normalisation sur l'axe de luminance individuel : $`k_{lum}`$ `k_lum`, strictement positif [à définir, peut-être 1]
+Constante de normalisation sur l'axe $`L-M`$ individuel : $`k_{L-M}`$ `k_LM`, strictement positif [à définir, peut-être 1]  
+Constante de normalisation sur l'axe $`S`$ individuel : $`k_S`$ `k_S`, strictement positif [à définir, peut-être 0.1]  
+Constante de normalisation sur l'axe de luminance individuel : $`k_{lum}`$ `k_lum`, strictement positif [à définir, peut-être 1]
 
 ## Paramètres numériques
 
@@ -75,7 +75,7 @@ Bruit de luminance : $`A`$ `noise_amplitude`, positif [à définir, à relier à
 
 Nombre de tirages de $`\eta`$ hors ligne : $`N_\eta`$ `n_eta`, entier strictement positif [à définir]
 
-Nombre de particules par tirage de $`\eta`$ : $`N_\phi`$ `n_phi`, entier strictement positif [à définir, de l'ordre de 2000?]
+Nombre de particules par tirage de $`\eta`$ : $`N_\phi`$ `n_phi`, entier strictement positif [à définir, de l'ordre de 2000 ?]
 
 Taux seuil de l'ESS : $`\tau_{ESS}`$ `ess_threshold_ratio`, réel dans $`]0,1]`$ [à définir, typiquement 0.5]
 
