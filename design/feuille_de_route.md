@@ -22,7 +22,7 @@ Un paramètre peut changer de niveau pendant la conception. Plus il y a de param
 
 ## Feuille de route globale
 
-- Version v0 prototype du logiciel avec que des paramètres de niveau C sans documentation rigoureuse, ou niveau A et B pour certaines quantités d'intérêt mais a priori grossier
+- Version v0 prototype du logiciel avec seulement des paramètres de niveau C sans documentation rigoureuse, ou niveau A et B pour certaines quantités d'intérêt mais a priori grossier
 - Identifier les paramètres qui vont finalement appartenir aux niveaux A, B et C après validation partielle et simulations
 - Version v1 du logiciel et distribution
 
