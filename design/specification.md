@@ -229,7 +229,7 @@ La procédure Psi utilise uniquement la propagation des incertitudes dans sa ver
     - On calcule $`V_{k,l} = Q\circ T_{\hat \eta}^{-1}\circ \iota(x'^{dem}_{k,l})`$
     - On calcule la sonde affichée $`{x'_{k,l} = \Pi \circ T_{\hat \eta}(V_{k,l})}`$
 - On retire les candidates dont $`V_{k,l}`$ est égal à $`(V_R^{ref}, V_G^{ref}, V_B^{ref})`$
-- On fusionne les candidates de même $`V_{k,l}`$ en gardant le plus petit $`\kappa`$. On note $`\mathcal C_n`$ l'ensemble obtenu.
+- On fusionne les candidates de même $`V_{k,l}`$ en gardant le plus petit $`\kappa`$. On note $`\mathcal C_n`$ l'ensemble obtenu. [dire quoi faire si C_n est vide]
 
 ### Valeur informative d'une candidate
 
