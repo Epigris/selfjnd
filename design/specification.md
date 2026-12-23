@@ -206,9 +206,11 @@ On admet que $`{\hat{\mathbb E}[f]}`$ converge vers $`\mathbb E_{cut}[f]`$ quand
 
 L'estimateur $`\hat m_i`$ de $`m(\eta_i)`$ est de biais $`O(1/N_\phi)`$ [le justifier, au moins renvoyer à la référence]
 
-L'erreur commise dans l'estimation de $`\mathbb E_{cut}[f]`$ par $`{\hat{\mathbb E}[f]}`$ se décompose en sommant les deux erreurs suivantes.
-- L'erreur inter-$`\eta`$ qui vaut approximativement $`\mathrm{Var}_{p(\eta)}[m(\eta)]/N_\eta`$ dont on estime le numérateur par la variance empirique des $`\hat m_i`$ [le justifier, au moins renvoyer à la référence]
-- L'erreur intra-$`\eta`$ qui vaut approximativement $`\frac 1{N^2_\eta} \sum_i \frac {\mathrm{Var}[f \mid \mathcal D, \eta_i]}{ESS_i}`$ [le justifier, au moins renvoyer à la référence]
+La variance Monte-Carlo de $`{\hat{\mathbb E}[f]}`$ est approximativement la somme de deux termes :
+- $`\mathrm{Var}_{p(\eta)}[m(\eta)]/N_\eta`$ qui mesure la variance inter-$`\eta`$ 
+- $`\frac 1{N^2_\eta} \sum_i \frac {\mathrm{Var}[f \mid \mathcal D, \eta_i]}{ESS_i}`$ qui mesure la variance intra-$`\eta`$
+
+Pour $`N_\eta \ge 2`$, on estime directement cette somme par $`S^2/N_\eta`$, où $`S^2`$ est la variance empirique non biaisée des $`\hat m_i`$. On estime le terme intra-$`\eta`$ par la formule ci-dessus, avec la variance pondérée des particules, et le terme inter-$`\eta`$ par différence, ramenée à 0 si elle est négative. [le justifier, au moins renvoyer à la référence]
 
 ## Procédure Psi
 
