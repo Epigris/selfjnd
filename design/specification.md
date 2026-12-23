@@ -20,8 +20,12 @@ Pour passer de $`XYZ`$ à $`RGB`$, il faut faire les opérations inverses. Pour 
 
 ### Conversion XYZ à LMS
 
-On travaille dans l'espace $`LMS`$ Smith-Pokorny en appliquant directement la matrice de conversion à un tristimulus exprimé dans l'espace $`XYZ`$ CIE 1931.
-C'est une transformation linéaire $`LMS = \begin{pmatrix} ? & ? & ? \\ ? & ? & ? \\ ? & ? & ? \end{pmatrix} XYZ`$. [remplir et renvoyer à la référence]
+On passe de l'espace $`XYZ`$ CIE 1931 à l'espace $`LMS`$ Smith-Pokorny par la transformation linéaire $`LMS = M_{SP} M_{JV} XYZ`$.
+
+- $`M_{JV}`$ est la correction approchée de Judd-Vos, qui convertit $`XYZ`$ CIE 1931 en $`XYZ`$ Judd-Vos à un facteur global près :
+$`M_{JV} = \begin{pmatrix} 1.02701 & -0.00017 & -0.00009 \\ 0.01140 & 1.01484 & 0.00764 \\ 0.00004 & 0.00029 & 0.99245 \end{pmatrix}`$.
+- $`M_{SP}`$ convertit $`XYZ`$ Judd-Vos en $`LMS`$ Smith-Pokorny :
+$`M_{SP} = \begin{pmatrix} 0.15514 & 0.54312 & -0.03286 \\ -0.15514 & 0.45684 & 0.03286 \\ 0 & 0 & 0.01608 \end{pmatrix}`$.
 
 ### Individualisation de l'espace LMS
 
@@ -365,4 +369,4 @@ Pour chaque flux, on donne l'usage suivi de l'indice ainsi que la description de
 
 ## Références
 
-[à remplir, parler des travaux de Chopin, du CCT, etc]
+[à remplir, parler des travaux de Vos, Chopin, du CCT, etc]
