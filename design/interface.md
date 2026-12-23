@@ -6,12 +6,12 @@ Ce document forme un cahier des charges minimal de l'interface : c'est-à-dire q
 
 ### Page d'accueil
 
-À l'ouverture du logiciel : Présenter rapidement le logiciel avec des illustrations
-Annoncer les principales limites du logiciel : fait de son mieux même sans caractérisation ; faire la différence entre caractérisation et calibration
-Dire qu'il ne remplace pas un dispositif médical
-Avertissement succession rapide d'images et motifs contrastés
-Consignes : préchauffage, lunettes, luminosité fixée, night mode, true tone, etc.
-Données stockées en local
+- À l'ouverture du logiciel : Présenter rapidement le logiciel avec des illustrations
+- Annoncer les principales limites du logiciel : fait de son mieux même sans caractérisation ; faire la différence entre caractérisation et calibration
+- Dire qu'il ne remplace pas un dispositif médical
+- Avertissement succession rapide d'images et motifs contrastés
+- Consignes : préchauffage, lunettes, luminosité fixée, night mode, true tone, etc.
+- Données stockées en local
 
 ### Page principale
 
