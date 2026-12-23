@@ -28,7 +28,6 @@ Un paramètre peut changer de niveau pendant la conception. Plus il y a de param
 
 ## Choses à faire tout de suite
 
-- Remplir la section Gestion des graines aléatoires de la [spec](specification.md#gestion-des-graines-aléatoires)
 - matrice XYZ -> LMS
 - valeurs nominales et a priori
 - Constantes k de normalisation des axes
