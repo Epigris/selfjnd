@@ -359,8 +359,8 @@ Pour chaque flux, on donne l'usage suivi de l'indice ainsi que la description de
 
 - `quadrant` ; $`n`$ ; quadrant du motif
 - `dots` ; $`n`$ ; centres des pastilles puis bruit de luminance
-- `psi-particules` ; $`n`$ ; rééchantillonnage des $`N_{Psi}`$ particules
-- `psi-choice` ; $`n`$ ; choix uniforme dans $`\mathcal C_n`$ et départage des égalités [attention, par convention on doit choisir un tri de C_n, par exemple ordre lexicographique]
+- `psi_particles` ; $`n`$ ; rééchantillonnage des $`N_{Psi}`$ particules
+- `psi_choice` ; $`n`$ ; choix uniforme dans $`\mathcal C_n`$ et départage des égalités [attention, par convention on doit choisir un tri de C_n, par exemple ordre lexicographique]
 - `online` ; aucun ; $`\phi_j`$ initiaux, rééchantillonnages, Metropolis-Hastings
 - `eta` ; $`R`$, $`i`$ ; $`\eta_i`$ acceptés et rejetés
 - `offline` ; $`R`$, $`i`$ ; $`\phi_{i,j}`$ initiaux, rééchantillonnages, Metropolis-Hastings
