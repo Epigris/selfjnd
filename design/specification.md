@@ -92,12 +92,12 @@ Plaquettes : disque de diamètre 4° de champ de vision au centre de l'écran (h
 Pseudo-code de la construction d'un disque :
 - masque du disque = $`x^2+y^2 \le 1`$
 - masque du motif = intersection de $`x^2+y^2 \in [0.4^2;0.8^2]`$ et un des quadrants délimités par $`x^2=y^2`$ tiré uniformément
-- tirage des centres des pastilles uniformément : taille glouton bornée par une taille maximale et limitée par un écart avec les autres pastilles et le bord du disque ; [imposer une limite dans le nombre de tirages, laquelle ?] ; [tailles et écarts à définir]
-- couleur des pastilles avec bruit de luminance : [quelle loi pour le bruit ? Peut-être uniforme entre -A et A]
+- tirage des centres des pastilles uniformément : taille glouton bornée par une taille maximale et limitée par un écart avec les autres pastilles et le bord du disque ; On impose une limite dans le nombre de pastilles tirées à $`N_{tirages}`$ 
+- couleur des pastilles avec bruit de luminance : [quelle loi pour le bruit ? Peut-être multiplier chaque composante dans RGB linéaire, ou espace linéairement équivalent, par 1+\varepsilon avec \varepsilon uniforme entre -A et A]
     - si son centre est dans le masque motif : couleur sonde
     - sinon, couleur de référence
 - couleur de référence sans bruit en dehors des pastilles et du disque
-- liseré extérieur tout autour du disque ; 0.05° d'angle, un grand pourcentage de la luminance de la couleur de référence [quel pourcentage ? 90% ? Peut-être relié à l'amplitude du bruit A ou \mu ?]
+- liseré extérieur tout autour du disque ; 0.05° d'angle, un grand pourcentage de la luminance de la couleur de référence
 
 On déduit d'une session la géométrie de l'ellipse de discrimination centrée en la couleur de référence : trois paramètres libres
 
@@ -231,7 +231,7 @@ La procédure Psi utilise uniquement la propagation des incertitudes dans sa ver
     - On calcule $`V_{k,l} = Q\circ T_{\hat \eta}^{-1}\circ \iota(x'^{dem}_{k,l})`$
     - On calcule la sonde affichée $`{x'_{k,l} = \Pi \circ T_{\hat \eta}(V_{k,l})}`$
 - On retire les candidates dont $`V_{k,l}`$ est égal à $`(V_R^{ref}, V_G^{ref}, V_B^{ref})`$
-- On fusionne les candidates de même $`V_{k,l}`$ en gardant le plus petit $`\kappa`$. On note $`\mathcal C_n`$ l'ensemble obtenu. [dire quoi faire si C_n est vide]
+- On fusionne les candidates de même $`V_{k,l}`$ en gardant le plus petit $`\kappa`$ (et si égalité on prend le plus petit $`k`$). On note $`\mathcal C_n`$ l'ensemble obtenu. [dire quoi faire si C_n est vide]
 
 ### Valeur informative d'une candidate
 
