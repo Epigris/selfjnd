@@ -60,7 +60,27 @@ Dans DonnéesP, si c'est une session
 
 ## Pendant une session
 
-On peut quitter la session à tout moment, mais les incertitudes ne doivent pas être automatiquement propagées : l'état de la session devient "incertitudes non propagées".
+### Adaptation
+
+Au lancement ou à la reprise d'une session, on affiche les consignes puis, à la confirmation de l'utilisateur ou l'appui sur Entrée, l'écran affiche la couleur de référence sur tout l'écran pendant $`t_{adapt}`$. Les calculs nécessaires au premier essai sont faits pendant ce temps ; s'ils ne sont pas terminés, l'adaptation est prolongée jusqu'à leur fin.
+
+### Déroulement d'un essai $`n`$
+
+- La plaquette $`n`$ apparaît à l'instant $`t^{on}_n`$. L'utilisateur peut répondre dès cet instant avec les quatre flèches du clavier : haut, bas, gauche, droite (ou 8, 2, 4, 6 ou z, s, q, d).
+- La plaquette et le liseré s'effacent dès que l'utilisateur répond, ou au bout de $`t_{aff}`$ sans réponse.
+- Si la plaquette s'est effacée sans réponse, le logiciel attend la réponse sans limite de temps. Un message discret demande de répondre, même au hasard.
+- La réponse est donnée à l'instant $`t^{rep}_n`$. Elle est alors stockée. Le logiciel met ensuite à jour l'inférence en ligne, choisit la sonde suivante et génère la plaquette suivante, qui est prête à l'instant $`t^{prêt}_{n+1}`$.
+- La plaquette suivante apparaît à l'instant $`t^{on}_{n+1} = \max(t^{rep}_n + t_{int} ; t^{prêt}_{n+1})`$.
+
+Quand aucune plaquette n'est affichée, l'écran montre la couleur de référence sur tout l'écran.
+
+### Fin de session
+
+Le nombre d'essais n'est pas fixé à l'avance. Le nombre de réponses déjà données est affiché discrètement. L'utilisateur peut quitter la session à tout moment, y compris pendant l'adaptation ou un essai, et la continuer plus tard.
+
+- Toutes les réponses déjà données sont conservées.
+- Si l'utilisateur quitte alors qu'une plaquette a été affichée et n'a pas reçu de réponse, l'essai est enregistré comme abandonné. Il n'est pas compté dans le nombre d'essais, n'intervient pas dans la vraisemblance, et son numéro $`n`$ n'est jamais réutilisé.
+- Les incertitudes ne sont pas automatiquement propagées : si au moins une nouvelle réponse a été donnée, l'état de la session devient "incertitudes non propagées".
 
 ## Représentation graphique des paramètres d'ellipses
 
