@@ -18,7 +18,7 @@ Tous les paramètres de cette section sont des paramètres qui méritent d'être
 
 ### Couleur de référence
 
-Composantes de la couleur de référence : $`V_R^{ref}`$ `value_red_reference`, $`V_G^{ref}`$ `value_green_reference` et $`V_B^{ref}`$ `value_blue_reference` des entiers entre 0 et 255, niveau C [définitif]
+Composantes de la couleur de référence : $`V_R^{ref}`$ `value_red_reference`, $`V_G^{ref}`$ `value_green_reference` et $`V_B^{ref}`$ `value_blue_reference` des entiers entre 0 et 255, niveau C [définitif] ; [valeur par défaut (186;186;186)]
 
 ### Profil écran
 
@@ -44,20 +44,20 @@ Géométrie, niveau C [définitif]
 
 ### Profil utilisateur
 
-Paramètre du plan d'isoluminance individuel : $`a`$ `a_isoluminance`, strictement positif, niveau B [peut-être C mais il faut de bonnes raisons], [manque le prior]
+Paramètre du plan d'isoluminance individuel : $`a`$ `a_isoluminance`, strictement positif, niveau B [peut-être C mais il faut de bonnes raisons], [manque le prior, valeur par défaut 1]
 
 Distance à l'écran : $`distance`$ `distance`, strictement positif, en cm, niveau C [définitif], [valeur par défaut 57 cm ?]
 
 ### Paramètres psychophysiques
 
-Taux de lapse : $`\lambda`$ `lapse_rate`, dans $`]0,3/4[`$, niveau B [peut-être niveau A, mais il faut faire un Psi marginal], [manque le prior]  
-Pente de la fonction psychométrique : $`\beta`$ `slope`, strictement positif, niveau B [peut-être niveau C], [manque le prior]
+Taux de lapse : $`\lambda`$ `lapse_rate`, dans $`]0,3/4[`$, niveau B [peut-être niveau A, mais il faut faire un Psi marginal], [manque le prior, par défaut 0.02 ?]  
+Pente de la fonction psychométrique : $`\beta`$ `slope`, strictement positif, niveau B [peut-être niveau C], [manque le prior, par défaut 2 ?]
 
 ### Paramètres de l'ellipse
 
-Paramètre de taille : $`s`$ `s_ellipse`, réel, niveau A [définitif], [prior à définir sur des données réelles]
+Paramètre de taille : $`s`$ `s_ellipse`, réel, niveau A [définitif], [prior à définir sur des données réelles ; \mathcal N(\ln 0.006;0.7^2) par défaut]
 
-Paramètre géométrique 1 : $`u`$ `u_ellipse`, réel, niveau A [définitif], [prior à définir, mais centré en 0]
+Paramètre géométrique 1 : $`u`$ `u_ellipse`, réel, niveau A [définitif], [prior à définir, par défaut \mathcal N(0;0.6^2)]
 
 Paramètre géométrique 2 : $`v`$ `v_ellipse`, réel, niveau A [définitif], [prior à définir, mais centré en 0]
 
@@ -71,11 +71,11 @@ Constante de normalisation sur l'axe de luminance individuel : $`k_{lum}`$ `k_lu
 
 ## Paramètres numériques
 
-Bruit de luminance : $`A`$ `noise_amplitude`, positif [à définir, à relier à la marge au bord du gamut $`\mu`$]
+Bruit de luminance : $`A`$ `noise_amplitude`, positif [à définir, à relier à la marge au bord du gamut $`\mu`$, par défaut 0.1]
 
-Nombre de tirages de $`\eta`$ hors ligne : $`N_\eta`$ `n_eta`, entier strictement positif [à définir]
+Nombre de tirages de $`\eta`$ hors ligne : $`N_\eta`$ `n_eta`, entier strictement positif [à définir, de l'ordre de 1000]
 
-Nombre de particules par tirage de $`\eta`$ : $`N_\phi`$ `n_phi`, entier strictement positif [à définir, de l'ordre de 2000 ?]
+Nombre de particules par tirage de $`\eta`$ : $`N_\phi`$ `n_phi`, entier strictement positif [à définir, de l'ordre de 500 hors ligne et 1000 en ligne]
 
 Taux seuil de l'ESS : $`\tau_{ESS}`$ `ess_threshold_ratio`, réel dans $`]0,1]`$ [à définir, typiquement 0.5]
 
@@ -93,7 +93,7 @@ Facteur de rayon minimal : $`\kappa_{min}`$ `psi_radius_factor_min`, strictement
 
 Facteur de rayon maximal : $`\kappa_{max}`$ `psi_radius_factor_max`, strictement plus grand que $`\kappa_{min}`$ [à définir, de l'ordre de 4]
 
-Marge de gamut : $`\mu`$ `psi_gamut_margin`, dans $`[0,1/2[`$ [à définir, à relier à l'amplitude du bruit $`A`$]
+Marge de gamut : $`\mu`$ `psi_gamut_margin`, dans $`[0,1/2[`$ [à définir, à relier à l'amplitude du bruit $`A`$, par défaut 0.1]
 
 Nombre de particules pour le calcul de Psi : $`N_{Psi}`$ `psi_n_particles`, entier entre 1 et $`N_\phi`$ [à définir, par défaut $`N_\phi`$]
 
