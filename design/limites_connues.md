@@ -12,7 +12,7 @@ Les limites sont classées par thèmes, puis par ordre d'importance.
 
 ## Limites liées à l'inférence statistique
 
-- Les particules restent corrélées après les pas de Metropolis-Hastings, donc l'erreur intra-$`\eta`$ annoncée dans [`specification.md`](specification.md) est sous-estimée.
+- Les particules restent corrélées après les pas de Metropolis-Hastings, donc le terme intra-$`\eta`$ décrit dans [`specification.md`](specification.md) est sous-estimé et le terme inter-$`\eta`$ obtenu par différence est surestimé. L'estimation de la variance Monte-Carlo totale n'est pas affectée.
 
 - Bien que la propagation des incertitudes soit complète en dehors d'une session, la procédure Psi utilise une propagation allégée des incertitudes pendant la session. La sonde ne correspond donc pas exactement à celle qui minimise l'entropie. C'est un compromis entre vitesse de convergence et vitesse de calcul pendant la session.
 
