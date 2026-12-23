@@ -99,7 +99,7 @@ Durée d'adaptation à la couleur de référence, au lancement et à la reprise 
 
 Durée maximale d'affichage d'une plaquette : $`t_{aff}`$ `max_display_duration`, strictement positif, en s [8 par défaut]
 
-Durée minimale entre une réponse et l'apparition de la plaquette suivante : $`t_{int}`$ `min_response_onset_interval`, strictement positif, en s [0.5 par défaut]
+Durée minimale entre une réponse et l'apparition de la plaquette suivante : $`t_{int}`$ `min_response_onset_interval`, strictement positif, en s [1 par défaut]
 
 ## Paramètres numériques
 
