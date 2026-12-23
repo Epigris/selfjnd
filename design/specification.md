@@ -1,6 +1,6 @@
 # Spécification scientifique du projet SelfJND
 
-Il y a beaucoup plus d'objets mathématiques dans ce document que de symboles disponible dans l'alphabet latin et grec. Il y a donc des conflits de notations, mais les indices et le contexte savent lever les éventuelles ambiguités.
+Il y a beaucoup plus d'objets mathématiques dans ce document que de symboles disponibles dans les alphabets latin et grec. Il y a donc des conflits de notations, mais les indices et le contexte savent lever les éventuelles ambiguïtés.
 
 ## Espaces colorimétriques
 
@@ -92,12 +92,12 @@ Plaquettes : disque de diamètre 4° de champ de vision au centre de l'écran (h
 Pseudo-code de la construction d'un disque :
 - masque du disque = $`x^2+y^2 \le 1`$
 - masque du motif = intersection de $`x^2+y^2 \in [0.4^2;0.8^2]`$ et un des quadrants délimités par $`x^2=y^2`$ tiré uniformément
-- tirage des centres des pastilles uniformément : taille glouton bornée par une taille maximale et limitée par un écart avec les autres pastilles et le bord du disque ; [imposer une limite dans le nombre de tirages, laquelle ?] ; [tailles et les écarts à définir]
+- tirage des centres des pastilles uniformément : taille glouton bornée par une taille maximale et limitée par un écart avec les autres pastilles et le bord du disque ; [imposer une limite dans le nombre de tirages, laquelle ?] ; [tailles et écarts à définir]
 - couleur des pastilles avec bruit de luminance : [quelle loi pour le bruit ? Peut-être uniforme entre -A et A]
     - si son centre est dans le masque motif : couleur sonde
     - sinon, couleur de référence
 - couleur de référence sans bruit en dehors des pastilles et du disque
-- liseret extérieur tout autour du disque ; 0.05° d'angle, un grand pourcentage de la luminance de la couleur de référence [quel pourcentage ? 90% ? Peut-être relié à l'amplitude du bruit A ou \mu ?]
+- liseré extérieur tout autour du disque ; 0.05° d'angle, un grand pourcentage de la luminance de la couleur de référence [quel pourcentage ? 90% ? Peut-être relié à l'amplitude du bruit A ou \mu ?]
 
 On déduit d'une session la géométrie de l'ellipse de discrimination centrée en la couleur de référence : trois paramètres libres
 
@@ -125,7 +125,7 @@ On introduit d'abord les deux types de paramètres
 - On note $`\phi`$ tous les paramètres de niveau A. Ici, ce sont les trois paramètres géométriques de l'ellipse.
 - On note $`\eta`$ tous les paramètres de niveau B ou C.
 
-On suppose que les vrais paramètres existent et on les note $`\eta_0`$ et $`\phi_0`$. On introduit ensuite la notation $`\hat \eta`$ et $`\hat \phi`$ qui unifie la notion de valeur nominale et de valeur estimée pour $`\eta_0`$ et $`\phi_0`$ respectivement. Les valeurs nominales sont celles qui sont renseignée par l'utilisateur dans l'interface. Voir [`parametres_notations.md`](parametres_notations.md) pour la définition des distributions a priori et des estimateurs de chaque paramètre.
+On suppose que les vrais paramètres existent et on les note $`\eta_0`$ et $`\phi_0`$. On introduit ensuite la notation $`\hat \eta`$ et $`\hat \phi`$ qui unifie la notion de valeur nominale et de valeur estimée pour $`\eta_0`$ et $`\phi_0`$ respectivement. Les valeurs nominales sont celles qui sont renseignées par l'utilisateur dans l'interface. Voir [`parametres_notations.md`](parametres_notations.md) pour la définition des distributions a priori et des estimateurs de chaque paramètre.
 
 On introduit enfin les données qui vont intervenir dans la vraisemblance
 - On note $`\mathcal D = \{(x'^{dem}_n, V_n,r_n)\}_{n=1}^N`$ toutes les données d'une session de $`N`$ essais où pour tout essai $`n`$ :
@@ -133,7 +133,7 @@ On introduit enfin les données qui vont intervenir dans la vraisemblance
     - $`V_n`$ contient la valeur RGB de la sonde sans bruit effectivement envoyée à l'écran : le bruit de luminance ne va pas rentrer en compte dans la vraisemblance
     - $`r_n`$ vaut 1 si la réponse est correcte et 0 sinon
 
-La sonde sans bruit vraiment restituée a pour coordonnée $`T_{\eta_0}(V_n)`$ dans l'espace $`DKL_{ind}`$ vrai de l'utilisateur. On a aussi $`V_n = Q\circ T_{\hat \eta}^{-1}\circ \iota(x'^{dem}_n)`$.
+La sonde sans bruit vraiment restituée a pour coordonnées $`T_{\eta_0}(V_n)`$ dans l'espace $`DKL_{ind}`$ vrai de l'utilisateur. On a aussi $`V_n = Q\circ T_{\hat \eta}^{-1}\circ \iota(x'^{dem}_n)`$.
 
 ### Modèle d'inférence
 
@@ -147,9 +147,9 @@ avec $`p(\phi \mid \mathcal D, \eta) = \frac 1Z p(\phi)\mathcal L(\mathcal D \mi
 
 ### Algorithme de propagation
 
-L'algorithme utilisé appartient à la famille des algorithmes Monte-Carlo séquentiel. Pour approximer la distribution coupée, il s'agit de fixer des tirages de $`N_\eta`$ paramètres $`\eta_i`$ puis de mettre à jour les poids de $`N_\phi`$ particules pour le paramètre $`\phi`$ pour chaque $`i`$, avec un système de rajeunissement des particules quand les poids sont trop dégénérés comprenant un rééchantillonage et des pas de Metropolis-Hastings.
+L'algorithme utilisé appartient à la famille des algorithmes Monte-Carlo séquentiels. Pour approximer la distribution coupée, il s'agit de fixer des tirages de $`N_\eta`$ paramètres $`\eta_i`$ puis de mettre à jour les poids de $`N_\phi`$ particules pour le paramètre $`\phi`$ pour chaque $`i`$, avec un système de rajeunissement des particules quand les poids sont trop dégénérés comprenant un rééchantillonnage et des pas de Metropolis-Hastings.
 
-L'algorithme sera employés dans deux modes d'utilisation.
+L'algorithme sera employé dans deux modes d'utilisation.
 - Le mode en ligne, c'est-à-dire pendant une session, fait tourner l'algorithme avec $`N_\eta = 1`$ sur la valeur nominale $`{\eta_1 = \hat \eta}`$. Cette version allégée est celle utilisée pour la procédure Psi.
 - Le mode hors ligne, c'est-à-dire en dehors d'une session, rejoue les $`N`$ essais de la session enregistrés pour chacun des $`N_\eta`$ tirages. Cette version complète est celle utilisée pour inférer toutes les incertitudes.
 
@@ -164,14 +164,14 @@ Pour chaque $`i \in \{1,\dots,N_\eta\}`$, l'état contient :
 #### Initialisation
 
 Pour chaque $`i \in \{1,\dots,N_\eta\}`$ :
-- On tire $`\eta_i \sim p(\eta)`$, sauf dans la version en ligne où on fixe $`N_\eta = 1`$ et $`{\eta_1 = \hat \eta}`$. [décrire les raisons de rejetter un tirage $`i`$, par exemple primaires alignés ou sortie du locus. Peut-être trouver des critères de refus de la session, par exemple si il y a trop de rejet ?]
+- On tire $`\eta_i \sim p(\eta)`$, sauf dans la version en ligne où on fixe $`N_\eta = 1`$ et $`{\eta_1 = \hat \eta}`$. [décrire les raisons de rejeter un tirage $`i`$, par exemple primaires alignées ou sortie du locus. Peut-être trouver des critères de refus de la session, par exemple s'il y a trop de rejets ?]
 - On tire $`\phi_{i,j}`$ selon $`p(\phi)`$
 - On pose $`\log w_{i,j} = -\log N_\phi`$ et $`\Lambda_{i,j}=0`$
 
 #### Mise à jour après l'essai $`n`$
 
 Pour chaque $`i \in \{1,\dots,N_\eta\}`$ :
-- On calcule $`x'_{n,i} = \Pi \circ T_{\eta_i}(V_n)`$. On vérifie que $`x_{lum} > -k_{lum}`$ et sinon on passe au $`i`$ suivant [dire quoi faire concrètement des i problématique en ligne et hors ligne]
+- On calcule $`x'_{n,i} = \Pi \circ T_{\eta_i}(V_n)`$. On vérifie que $`x_{lum} > -k_{lum}`$ et sinon on passe au $`i`$ suivant [dire quoi faire concrètement des i problématiques en ligne et hors ligne]
 - Repondération :
     - On calcule $`l_{i,j} = l(\phi_{i,j};\eta_i,x'_{n,i},r_n)`$
     - On modifie $`\Lambda_{i,j} += l_{i,j}`$ et $`\log w_{i,j} += l_{i,j}`$
@@ -181,7 +181,7 @@ Pour chaque $`i \in \{1,\dots,N_\eta\}`$ :
     - On pose $`\hat {Cov}_i`$ la covariance pondérée des $`\phi_{i,j}`$ par les poids $`w_{i,j}`$. On régularise en posant $`C_i = c_{prop}\hat {Cov}_i + \delta I_3`$. On note $`L_i`$ la factorisation de Cholesky de $`C_i`$.
     - Rééchantillonnage systématique
         - On tire $`U \sim \mathcal U([0,1[)`$.
-        - Pour tout $`j`$, on pose $`a_j`$ le plus petit indice $`k`$ tel que $`\sum_{k' \le k} w_{i,k'} > (j-1+U)/N_{\phi}`$ (parcourir les sommes cumulées des points et les seuils en même temps)
+        - Pour tout $`j`$, on pose $`a_j`$ le plus petit indice $`k`$ tel que $`\sum_{k' \le k} w_{i,k'} > (j-1+U)/N_{\phi}`$ (parcourir les sommes cumulées des poids et les seuils en même temps)
         - On remplace $`(\phi_{i,j},\Lambda_{i,j})`$ par $`(\phi_{i,a_j},\Lambda_{i,a_j})`$
     - Pas de Metropolis-Hastings : on répète $`N_{MCMC}`$ fois, pour tout $`j`$ :
         - On propose $`\phi^* = \phi_{i,j} + L_iz`$ avec $`z \sim \mathcal N(0,I_3)`$
@@ -216,7 +216,7 @@ La procédure Psi choisit la sonde demandée $`x'^{dem}_n`$ à chaque essai $`n`
 Le code RGB envoyé à l'écran est $`V_n = Q\circ T_{\hat \eta}^{-1}\circ \iota(x'^{dem}_n) = Q\circ \Gamma_{\hat \eta}^{-1} \circ G_{\hat \eta}^{-1}\circ \iota(x'^{dem}_n)`$.
 La mise à jour en ligne n'utilise pas $`x'^{dem}_n`$ mais $`{x'_n(\hat \eta) = \Pi \circ T_{\hat \eta}(V_n)}`$ pour estimer la couleur vraiment affichée à l'écran.
 
-La procédure Psi utilise uniquement la propogation des incertitudes dans sa version allégée, où $`N_\eta = 1`$ et $`{\eta_1 = \hat \eta}`$. On note donc simplement $`\phi_j`$ et $`w_j`$ les particules et les poids de cet état.
+La procédure Psi utilise uniquement la propagation des incertitudes dans sa version allégée, où $`N_\eta = 1`$ et $`{\eta_1 = \hat \eta}`$. On note donc simplement $`\phi_j`$ et $`w_j`$ les particules et les poids de cet état.
 
 ### Construction des candidates à l'essai $`n`$
 
@@ -265,14 +265,14 @@ En dehors d'une session, les complexités en calcul sont :
 - Tirage des $`\eta_i`$ et des $`\phi_{i,j}`$ : $`O(N_\eta N_\phi)`$
 - Précalcul des transformations $`G_i`$ et $`T_{\eta_i}`$ : $`O(N_\eta)`$
 
-À l'essai $`n`$, les complexités en calcul sont  :
+À l'essai $`n`$, les complexités en calcul sont :
 - Calcul de $`x'_{n,i}`$ : $`O(N_\eta)`$
 - Repondération, log-sum-exp et $`ESS_i`$ : $`O(N_\eta N_\phi c_l)`$
-- Chaque $`i`$ dégénéré donne lieu au rajeunissement:
+- Chaque $`i`$ dégénéré donne lieu au rajeunissement :
     - Covariance, Cholesky et rééchantillonnage systématique : $`O(N_\phi)`$
     - Pas de Metropolis-Hastings : $`O(N_{MCMC} N_\phi (c_\Sigma + c_{p(\phi)} + n c_l))`$
 
-On note $`D_n`$ le nombre d'indice $`i`$ dégénérés. En admettant que $`c_{p(\phi)}=O(c_\Sigma)=O(c_l)`$, le coût total de l'essai $`n`$ est
+On note $`D_n`$ le nombre d'indices $`i`$ dégénérés. En admettant que $`c_{p(\phi)}=O(c_\Sigma)=O(c_l)`$, le coût total de l'essai $`n`$ est
 $`C_n = O\left(\left( N_\eta + D_n N_{MCMC}n\right)N_\phi c_l\right)`$
 
 Quand une session totalise $`N`$ essais, le pire cas du coût correspond à $`D_n = N_\eta`$ d'où
@@ -369,4 +369,4 @@ Pour chaque flux, on donne l'usage suivi de l'indice ainsi que la description de
 
 ## Références
 
-[à remplir, parler des travaux de Vos, Chopin, du CCT, etc]
+[à remplir, parler des travaux de Vos, Chopin, du CCT, etc.]
