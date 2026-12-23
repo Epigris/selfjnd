@@ -340,7 +340,7 @@ Le total est $`O(N_{dir} N_{rad} + B_{Psi} N_{Psi} + n)`$.
 
 ## Gestion des graines aléatoires
 
-Le seul critère utile est la reproductibilité. Chaque session dispose d'une graine racine $`\zeta`$. Un numéro de réplique $`R`$ ne sert que pour les tirages de l'inférence hors ligne et peut aussi être changé.
+Le seul critère utile est la reproductibilité. Chaque session dispose d'une graine racine $`\zeta`$ codée sur 32 bits. Un numéro de réplique $`R`$ ne sert que pour les tirages de l'inférence hors ligne et peut aussi être changé.
 
 ### Dérivation des sous-graines
 
