@@ -45,6 +45,8 @@ Dans DonnéesP on peut cliquer sur un bouton "Éditer" qui ouvre une nouvelle fe
         - S'il clique sur "Non", cette petite fenêtre se ferme, même action que s'il quitte cette petite fenêtre.
 - Dans ModificationP, un bouton "Annuler" a le même effet que quitter la fenêtre par la croix
 
+Les composantes RGB d'une couleur de référence ne sont modifiables que si elle n'a aucun profil utilisateur. Sinon, ces champs sont grisés dans ModificationP.
+
 Dans DonnéesP, il y a aussi un bouton "Supprimer". Quand l'utilisateur clique dessus cela fait apparaître une petite fenêtre flottante demandant confirmation. Si des données plus loin dans la chaîne sont menacées, il indique aussi le nombre de chaque type d'élément qui vont être supprimés.
 
 - S'il clique sur "Oui", cette petite fenêtre se ferme et DonnéesP se vide. L'élément est supprimé ainsi que toutes les données sous-jacentes et la page principale se rafraichit
