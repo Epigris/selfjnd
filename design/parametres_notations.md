@@ -55,11 +55,13 @@ Pente de la fonction psychométrique : $`\beta`$ `slope`, strictement positif, n
 
 ### Paramètres de l'ellipse
 
+On suppose les paramètres de l'ellipse indépendants au prior.
+
 Paramètre de taille : $`s`$ `s_ellipse`, réel, niveau A [définitif], [prior à définir sur des données réelles ; \mathcal N(\ln 0.006;0.7^2) par défaut]
 
 Paramètre géométrique 1 : $`u`$ `u_ellipse`, réel, niveau A [définitif], [prior à définir, par défaut \mathcal N(0;0.6^2)]
 
-Paramètre géométrique 2 : $`v`$ `v_ellipse`, réel, niveau A [définitif], [prior à définir, mais centré en 0]
+Paramètre géométrique 2 : $`v`$ `v_ellipse`, réel, niveau A [définitif], [prior à définir, par défaut \mathcal N(0;0.6^2)]
 
 ## Paramètres certains
 
