@@ -123,7 +123,7 @@ On introduit d'abord les deux types de paramètres
 - On note $`\phi`$ tous les paramètres de niveau A. Ici, ce sont les trois paramètres géométriques de l'ellipse.
 - On note $`\eta`$ tous les paramètres de niveau B ou C.
 
-On suppose que les vrais paramètres existent et on les note $`\eta_0`$ et $`\phi_0`$. On introduit ensuite la notation $`\hat \eta`$ et $`\hat \phi`$ qui unifie la notion de valeur nominale et de valeur estimée pour $`\eta_0`$ et $`\phi_0`$ respectivement. Les valeurs nominales sont celles qui sont renseignée par l'utilisateur dans l'interface. Voir `parametres_notations.md` pour la définition des distributions a priori et des estimateurs de chaque paramètre.
+On suppose que les vrais paramètres existent et on les note $`\eta_0`$ et $`\phi_0`$. On introduit ensuite la notation $`\hat \eta`$ et $`\hat \phi`$ qui unifie la notion de valeur nominale et de valeur estimée pour $`\eta_0`$ et $`\phi_0`$ respectivement. Les valeurs nominales sont celles qui sont renseignée par l'utilisateur dans l'interface. Voir [`parametres_notations.md`](parametres_notations.md) pour la définition des distributions a priori et des estimateurs de chaque paramètre.
 
 On introduit enfin les données qui vont intervenir dans la vraisemblance
 - On note $`\mathcal D = \{(x'^{dem}_n, V_n,r_n)\}_{n=1}^N`$ toutes les données d'une session de $`N`$ essais où pour tout essai $`n`$ :
