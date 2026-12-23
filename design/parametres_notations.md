@@ -1,6 +1,6 @@
 # Paramètres et notations du projet SelfJND
 
-Pour chaque paramètre, on donne sa notation mathématiques LaTeX utilisé dans `specification.md`, sa notation dans Python, l'espace dans lequel il appartient, l'unité s'il y en a une, le niveau du paramètre et si le choix du niveau est définitif, le prior
+Pour chaque paramètre, on donne sa notation mathématiques LaTeX utilisé dans [`specification.md`](specification.md), sa notation dans Python, l'espace dans lequel il appartient, l'unité s'il y en a une, le niveau du paramètre et si le choix du niveau est définitif, le prior
 
 ## Niveau d'un paramètre incertain
 
@@ -100,5 +100,4 @@ Nombre de particules pour le calcul de Psi : $`N_{Psi}`$ `psi_n_particles`, enti
 Taux de sondes aléatoires : $`p_{alea}`$ `psi_random_probe_rate`, réel dans $`[0,1]`$ [à définir, de l'ordre de 0.1]
 
 Nombre d'essais initiaux où la sonde doit être aléatoire : $`N_{init}`$ `psi_n_initial_random`, entier positif [à définir, peut-être 0]
-
 
