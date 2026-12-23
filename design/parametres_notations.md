@@ -101,3 +101,6 @@ Taux de sondes aléatoires : $`p_{alea}`$ `psi_random_probe_rate`, réel dans $`
 
 Nombre d'essais initiaux où la sonde doit être aléatoire : $`N_{init}`$ `psi_n_initial_random`, entier positif [à définir, peut-être 0]
 
+Graine racine : $`\zeta`$ `root_seed`, entier dans $`[0,2^{32}-1]`$
+
+Numéro de réplique : $`R`$ `replicate_index`, entier positif, 0 par défaut
