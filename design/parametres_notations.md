@@ -65,9 +65,39 @@ Paramètre géométrique 2 : $`v`$ `v_ellipse`, réel, niveau A [définitif], [p
 
 Les paramètres de cette section ne doivent pas être confondus avec des paramètres de niveau C. Ce sont des paramètres fixés à l'avance, sans incertitude, et ne dépendent pas des limites de la machine et de l'utilisateur.
 
+### Paramètres de l'espace colorimétrique
+
 Constante de normalisation sur l'axe $`L-M`$ individuel : $`k_{L-M}`$ `k_LM`, strictement positif [à définir, peut-être 1]  
 Constante de normalisation sur l'axe $`S`$ individuel : $`k_S`$ `k_S`, strictement positif [à définir, peut-être 0.1]  
 Constante de normalisation sur l'axe de luminance individuel : $`k_{lum}`$ `k_lum`, strictement positif [à définir, peut-être 1]
+
+### Géométrie des plaquettes
+
+Diamètre du disque : $`D_{disque}`$ `disk_diameter`, strictement positif, en degrés [4 par défaut]
+
+Rayon intérieur du motif : $`\rho_{int}`$ `ring_inner_radius`, dans $`]0,1[`$ [0.4 par défaut]
+
+Rayon extérieur du motif : $`\rho_{ext}`$ `ring_outer_radius`, dans $`]\rho_{int},1[`$ [0.8 par défaut]
+
+Diamètre minimal des pastilles : $`D_{min}`$ `dot_diameter_min`, strictement positif, en degrés [0.08 par défaut]
+
+Diamètre maximal des pastilles : $`D_{max}`$ `dot_diameter_max`, supérieur ou égal à $`D_{min}`$, en degrés [0.25 par défaut]
+
+Écart minimal entre deux pastilles, et entre une pastille et le bord du disque : $`e_{min}`$ `dot_gap_min`, positif, en degrés [0.02 par défaut]
+
+Nombre de tirages de centres par plaquette, y compris les tirages rejetés : $`N_{tirages}`$ `dot_n_attempts`, entier strictement positif [10000 par défaut]
+
+Épaisseur du liseré : $`e_{lis}`$ `border_width`, strictement positif, en degrés [0.05 par défaut]
+
+Luminance du liseré relative à celle de la couleur de référence : $`q_{lis}`$ `border_luminance_ratio`, dans $`]0,1[`$ [0.8 par défaut]
+
+### Déroulement d'un essai
+
+Durée d'adaptation à la couleur de référence, au lancement et à la reprise d'une session : $`t_{adapt}`$ `adaptation_duration`, strictement positif, en s [60 par défaut]
+
+Durée maximale d'affichage d'une plaquette : $`t_{aff}`$ `max_display_duration`, strictement positif, en s [8 par défaut]
+
+Durée minimale entre une réponse et l'apparition de la plaquette suivante : $`t_{int}`$ `min_response_onset_interval`, strictement positif, en s [0.5 par défaut]
 
 ## Paramètres numériques
 
