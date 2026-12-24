@@ -106,7 +106,7 @@ Bruit de luminance : $`A`$ `noise_amplitude`, positif [à définir, à relier à
 
 Nombre de tirages de $`\eta`$ hors ligne : $`N_\eta`$ `n_eta`, entier strictement positif [à définir, de l'ordre de 1000]
 
-Nombre de particules par tirage de $`\eta`$ : $`N_\phi`$ `n_phi`, entier strictement positif [à définir, de l'ordre de 500 hors ligne et 1000 en ligne]
+Nombre de particules par tirage de $`\eta`$ : $`N_\phi`$ `n_phi_offline` et `n_phi_online`, entier strictement positif [à définir, de l'ordre de 500 hors ligne et 1000 en ligne]
 
 Taux seuil de l'ESS : $`\tau_{ESS}`$ `ess_threshold_ratio`, réel dans $`]0,1]`$ [à définir, typiquement 0.5]
 
