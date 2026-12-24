@@ -22,13 +22,10 @@ Un paramètre peut changer de niveau pendant la conception. Plus il y a de param
 
 ## Feuille de route globale
 
-- Version v0 prototype du logiciel avec seulement des paramètres de niveau C sans documentation rigoureuse, ou niveau A et B pour certaines quantités d'intérêt mais a priori grossier, et interface minimale
-- Identifier les paramètres qui vont finalement appartenir aux niveaux A, B et C après validation partielle et simulations
+- Version v0 prototype du logiciel où tous les paramètres de niveau B ont des masses de dirac en la valeur nominale comme prior, et ces valeurs nominales sont grossières et non documentées
+- Documenter les prior et validation partielle avec simulation
 - Version v1 du logiciel et distribution
 
 ## Choses à faire tout de suite
 
 - Produire le prototype v0
-- valeurs nominales et a priori documentés
-- Constantes k de normalisation des axes documentés
-- Loi de l'amplitude, et lien entre mu et A justifiés
