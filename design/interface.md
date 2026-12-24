@@ -59,6 +59,7 @@ Dans DonnéesP, si c'est une session
 - Il y a un bouton pour lancer la session, ou continuer la session s'il y avait déjà des essais dans la session.
 - Il est indiqué si la session est dans l'état "incertitudes non propagées", quand une modification de ModificationP change les incertitudes, ou quand de nouvelles données de session sont apparues. Si les incertitudes affichées pour une session sont à jour, l'état de la session est "incertitudes propagées". Peu importe l'état de la session, un bouton permet de mettre à jour les incertitudes avec une barre de progression qui apparaît dans une nouvelle fenêtre : on ne peut rien modifier quand les incertitudes sont propagées ; prise en compte de l'échec, c'est-à-dire que les données avant recalcul sont dupliquées pour être restituées en cas d'échec et une fenêtre d'erreur explique les problèmes rencontrés.
 - La version allégée des incertitudes propagées en ligne n'est jamais rapportée hors ligne ni stockée hors ligne, elle ne sert que pendant la session. Elle est entièrement recalculée si on continue une session déjà existante.
+- Chaque session dépend des paramètres numériques (décrits dans [`parametres_notations.md`](parametres_notations.md)) dont elle est issue. Ces paramètres sont utilisés dans le code, ne sont pas modifiables directement dans l'interface mais ils peuvent être affichés si l'utilisateur le souhaite.
 
 ## Pendant une session
 
