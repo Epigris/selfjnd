@@ -1,7 +1,7 @@
 # Livrable du projet SelfJND
 
 ## Objectifs
-Distribuer en open-source un logiciel, nommé SelfJND, qui mesure les capacités de discrimination des couleurs sur un écran d'ordinateur personnel avec des incertitudes propagées depuis des distributions a priori [Attention, pour le prototype version v0, seuls les 3 paramètres d'ellipse ont des incertitudes mises à jour c'est-à-dire de niveau A, et les autres paramètres sont fixes, c'est-à-dire de niveau C]
+Distribuer en open-source un logiciel, nommé SelfJND, qui mesure les capacités de discrimination des couleurs sur un écran d'ordinateur personnel avec des incertitudes propagées depuis des distributions a priori.
 
 ## Logiciel final
 Le logiciel est codé en Python et est le plus léger possible. La couleur de background utilisée dans les fenêtres est un gris moyen et les couleurs utilisées pour les différents éléments doivent être pensées pour être facilement distinguables pour les dichromates. L'utilisateur peut changer le color scheme à tout moment. Dans le logiciel, l'utilisateur peut choisir la couleur de référence autour de laquelle il veut trouver l'ellipse de discrimination. Les paramètres de l'écran et de l'utilisateur sont pris en compte par le modèle pendant une session, c'est-à-dire le moment où des plaquettes sont présentées à l'utilisateur pour mesurer les ellipses.
