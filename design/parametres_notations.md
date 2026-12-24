@@ -10,8 +10,6 @@ Pour réduire les calculs et accélérer la convergence de l'inférence, on clas
 - B : Tiré dans son a priori, mais sans mise à jour
 - C : Fixé et documenté
 
-Dans le code source du logiciel, les paramètres de niveau C sont vus comme des paramètres de niveau B dont la loi a priori est une masse de Dirac.
-
 ## Paramètres incertains
 
 Tous les paramètres de cette section sont des paramètres qui méritent d'être au niveau A ou B dans un monde où le temps de calcul est nul et où l'utilisateur peut faire une infinité d'essais.
