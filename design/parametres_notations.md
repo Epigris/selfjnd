@@ -48,9 +48,8 @@ Paramètre du plan d'isoluminance individuel : $`a`$ `a_isoluminance`, stricteme
 
 Distance à l'écran : $`distance`$ `distance`, strictement positif, en cm, niveau C [définitif], [valeur par défaut 57 cm ?]
 
-### Paramètres psychophysiques
+Taux de lapse : $`\lambda`$ `lapse_rate`, dans $`]0,3/4[`$, niveau B [peut-être niveau A, mais il faut faire un Psi marginal], [manque le prior, par défaut 0.02 ?]
 
-Taux de lapse : $`\lambda`$ `lapse_rate`, dans $`]0,3/4[`$, niveau B [peut-être niveau A, mais il faut faire un Psi marginal], [manque le prior, par défaut 0.02 ?]  
 Pente de la fonction psychométrique : $`\beta`$ `slope`, strictement positif, niveau B [peut-être niveau C], [manque le prior, par défaut 2 ?]
 
 ### Paramètres de l'ellipse
