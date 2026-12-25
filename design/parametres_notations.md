@@ -92,7 +92,7 @@ Luminance du liseré relative à celle de la couleur de référence : $`q_{lis}`
 
 ### Déroulement d'un essai
 
-Durée d'adaptation à la couleur de référence, au lancement et à la reprise d'une session : $`t_{adapt}`$ `adaptation_duration`, strictement positif, en s [60 par défaut]
+Durée d'adaptation à la couleur de référence, au lancement et à la reprise d'une session : $`t_{adapt}`$ `adaptation_duration`, strictement positif, en s [30 par défaut]
 
 Durée maximale d'affichage d'une plaquette : $`t_{aff}`$ `max_display_duration`, strictement positif, en s [8 par défaut]
 
