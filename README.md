@@ -51,7 +51,7 @@ Data is stored locally, organized as _screen profile → reference color → use
 
 <p align="center">
   <img src="docs/images/illustration_interface.png" alt="Main window: list of screens, colors, users and sessions, with the results of the selected session" width="800"><br>
-  <em>Main window, with a selected session and its data</em>
+  <em>Main window, with a selected session and its data.</em>
 </p>
 
 ## Warnings
