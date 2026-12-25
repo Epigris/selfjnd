@@ -26,6 +26,8 @@ SCREEN_ADVICE = (
     "“edid-decode” prints the primaries, the white point and the gamma), then the "
     "self-calibrations, then the default values."
 )
+COLOR_ADVICE = "A mid gray leaves room in every direction."
+ADVICE = {SCREEN: SCREEN_ADVICE, COLOR: COLOR_ADVICE}
 
 @dataclass
 class Field:
@@ -66,8 +68,8 @@ class EditDialog(QDialog):
         grid.addWidget(self._name, 0, 1, 1, 2)
         for spec in specs_of(self._element.kind):
             self._add_field(grid, spec)
-        if self._element.kind == SCREEN:
-            advice = QLabel(SCREEN_ADVICE)
+        if self._element.kind in ADVICE:
+            advice = QLabel(ADVICE[self._element.kind])
             advice.setWordWrap(True)
             grid.addWidget(advice, grid.rowCount(), 0, 1, 6)
         scroll = QScrollArea()
