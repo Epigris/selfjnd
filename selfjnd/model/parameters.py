@@ -64,7 +64,7 @@ def _gamma(channel):
 def _reference(channel):
     return ParameterSpec(
         f"value_{channel}_reference", f"{channel.capitalize()} code", COLOR, "C", 186,
-        "Integer code. A mid gray leaves room in every direction.",
+        "Integer between 0 and 255.",
         lower=0, upper=255, is_integer=True,
     )
 
