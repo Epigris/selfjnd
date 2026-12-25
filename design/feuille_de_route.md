@@ -28,4 +28,4 @@ Un paramètre peut changer de niveau pendant la conception. Plus il y a de param
 
 ## Choses à faire tout de suite
 
-- Produire le prototype v0
+- Documenter les priors
