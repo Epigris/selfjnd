@@ -3,6 +3,7 @@
 import math
 from html import escape
 
+from selfjnd.model.colorimetry import reference_rgb
 from selfjnd.model.parameters import COLOR, SESSION, nominal_values, specs_of
 from selfjnd.model.priors import LogNormal
 from selfjnd.model.settings import ELLIPSE_NAMES
@@ -44,11 +45,14 @@ def _parameters(database, element):
     ]
     return _table(rows, ("Parameter", "Median and 5%–95% range", "Unit", "Level"))
 
-def _swatch(database, element):
-    values = nominal_values(database.priors(element.id))
-    color = "#%02x%02x%02x" % tuple(int(value) for value in values.values())
-    return (f"<table><tr><td bgcolor='{color}' width='160' height='60'>"
+def _swatch(rgb, width):
+    color = "#%02x%02x%02x" % tuple(int(value) for value in rgb)
+    return (f"<table><tr><td bgcolor='{color}' width='{width}'>"
             "&nbsp;</td></tr></table>")
+
+def _reference_swatch(database, element):
+    # The database does not keep the order of the channels.
+    return _swatch(reference_rgb(nominal_values(database.priors(element.id))), 160)
 
 def _posterior_row(name, statistics):
     label, factor, unit, is_scale = REPORTED_LABELS[name]
@@ -73,6 +77,24 @@ def _session(database, element):
             "diagram, centered on the reference color.</p>")
     return summary + _table(rows, header) + note
 
+def _trial_result(trial):
+    if not trial.is_answered:
+        return "Abandoned"
+    return "Correct" if trial.is_correct else "Incorrect"
+
+def _trials(database, element):
+    """Every probe shown, without the luminance noise of the dots."""
+    title = "<h3>Trials</h3>"
+    trials = database.trials(element.id)
+    if not trials:
+        return title + "<p>No trial yet.</p>"
+    rows = [
+        (str(trial.n), _swatch(trial.rgb, 60), "%d, %d, %d" % trial.rgb,
+         _trial_result(trial))
+        for trial in trials
+    ]
+    return title + _table(rows, ("Trial", "Probe", "RGB code", "Answer"))
+
 def _numerical_parameters(database, element):
     settings = database.session_settings(element.id).to_dict()
     priors = settings.pop("ellipse_priors")
@@ -87,13 +109,14 @@ def format_value(value):
         return f"{family} ({arguments})"
     return f"{value:g}" if isinstance(value, float) else str(value)
 
-def describe(database, element, with_numerical_parameters=False):
+def describe(database, element, with_session_details=False):
     html = _metadata(element)
     if element.kind == SESSION:
         html += _session(database, element)
-        if with_numerical_parameters:
+        if with_session_details:
+            html += _trials(database, element)
             html += _numerical_parameters(database, element)
         return html
     if element.kind == COLOR:
-        html += _swatch(database, element)
+        html += _reference_swatch(database, element)
     return html + _parameters(database, element)
