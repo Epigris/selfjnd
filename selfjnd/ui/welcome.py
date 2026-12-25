@@ -16,7 +16,7 @@ from selfjnd.ui import theme
 from selfjnd.ui.pixels import plate_image
 
 ILLUSTRATION_SIZE = 240  # logical pixels
-EXAMPLE_PROBE = (222, 168, 190)  # much easier than in a session
+EXAMPLE_PROBE = (213, 148, 81)  # orange, much easier than in a session
 
 TEXT = """
 <h3>What SelfJND does</h3>
