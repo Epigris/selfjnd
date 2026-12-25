@@ -2,6 +2,11 @@
 
 SelfJND is a planned open-source Python application that measures an individual's color discrimination ellipses on a personal computer screen, with uncertainty propagation.
 
+<p align="center">
+  <img src="docs/images/illustration_ellipse.png" alt="Graph of a session: estimated discrimination ellipse, sampled ellipses and probes" width="600"><br>
+  <em>Illustration of a rendered ellipse and its uncertainties after 101 trials.</em>
+</p>
+
 **Status: first prototype (v0).** It infers the three ellipse parameters and keeps all others fixed. This page describes the planned v1. There is no installer yet; to try the prototype from the source code:
 
 ```sh
@@ -22,6 +27,11 @@ An error in the assumed primaries, white point or gammas distorts the measured e
 - **The gamut is enforced.** Colors are chosen within the nominal gamut, with a safety margin. A session is refused if the reference color is too close to its boundary.
 - **8-bit rounding is accounted for.** Inference uses the RGB values actually sent to the screen, not the ideal colors requested.
 
+<p align="center">
+  <img src="docs/images/illustration_edit.png" alt="Edit window of a screen profile: primaries, white point, gammas and self-calibration buttons" width="700"><br>
+  <em>Editing a screen profile.</em>
+</p>
+
 This does not remove every source of error. The reported uncertainties are only as good as the priors, and the display's light spectrum is not modeled, so results remain tied to the screen they were measured on. See the [known limitations](design/limites_connues.md) (in French).
 
 ## How it works
@@ -33,6 +43,11 @@ Colors are modeled in a MacLeod–Boynton-type chromaticity diagram, derived fro
 No measuring hardware is required: display gammas, screen resolution, viewing distance and individual isoluminance can be estimated within the application. All calibration parameters can also be entered manually.
 
 Data is stored locally, organized as _screen profile → reference color → user profile → session_. Strictly speaking, results are only comparable when everything upstream in this chain is identical.
+
+<p align="center">
+  <img src="docs/images/illustration_interface.png" alt="Main window: list of screens, colors, users and sessions, with the results of the selected session" width="800"><br>
+  <em>Main window, with a selected session and its data</em>
+</p>
 
 ## Warnings
 
