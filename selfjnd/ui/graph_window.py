@@ -4,7 +4,7 @@ import math
 from dataclasses import dataclass
 
 import numpy as np
-from PySide6.QtCore import QPointF, QRectF, Qt
+from PySide6.QtCore import QPointF, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QPainter, QPen, QPolygonF
 from PySide6.QtWidgets import (
     QDialog, QHBoxLayout, QLabel, QPushButton, QSizePolicy, QVBoxLayout, QWidget,
@@ -182,7 +182,14 @@ class GraphView(QWidget):
         painter.drawLine(self._to_screen((0, 0)), position)
         painter.setBrush(painter.pen().color())
         painter.drawEllipse(position, 4, 4)
-        painter.drawText(position + QPointF(8, -6), name)
+        self._draw_beside(painter, position, 8, -6, name)
+
+    def _draw_beside(self, painter, position, gap, shift, text):
+        """Text on the right of a point, or on its left if it would be cut."""
+        x, width = position.x() + gap, painter.fontMetrics().horizontalAdvance(text)
+        if position.x() <= self.width() < x + width:
+            x = position.x() - gap - width
+        painter.drawText(QPointF(x, position.y() + shift), text)
 
     def _draw_probes(self, painter, scheme):
         """Correct answers are filled disks, incorrect answers are crosses."""
@@ -195,6 +202,7 @@ class GraphView(QWidget):
 
     def _draw_axes(self, painter, scheme):
         painter.setPen(self._pen(scheme.text, 1))
+        metrics = painter.fontMetrics()
         step = tick_step(self.width() / self._scale)
         low, high = self._to_data(QPointF(0, self.height())), self._to_data(
             QPointF(self.width(), 0))
@@ -202,16 +210,19 @@ class GraphView(QWidget):
         for k in range(math.ceil(low[0] / step), math.floor(high[0] / step) + 1):
             x = self._to_screen((k * step, 0)).x()
             painter.drawLine(QPointF(x, bottom), QPointF(x, bottom + 6))
-            painter.drawText(QPointF(x + 3, bottom), f"{k * step:.6g}")
+            text = f"{k * step:.6g}"
+            if x + 3 + metrics.horizontalAdvance(text) <= self.width():  # else it is cut
+                painter.drawText(QPointF(x + 3, bottom), text)
         for k in range(math.ceil(low[1] / step), math.floor(high[1] / step) + 1):
             y = self._to_screen((0, k * step)).y()
             painter.drawLine(QPointF(0, y), QPointF(left, y))
             painter.drawText(QPointF(left + 3, y + 4), f"{k * step:.6g}")
         painter.setPen(self._pen(scheme.text, 1))
-        painter.drawText(QRectF(self.rect()).adjusted(0, 0, -8, -22),
+        above_ticks = -metrics.height() - 8
+        painter.drawText(QRectF(self.rect()).adjusted(0, 0, -8, above_ticks),
                          Qt.AlignmentFlag.AlignBottom | Qt.AlignmentFlag.AlignRight,
                          "x'(L−M)")
-        painter.drawText(QPointF(60, 18), "x'(S)")
+        painter.drawText(QPointF(60, max(18, metrics.ascent() + 2)), "x'(S)")
 
 def draw_correct_mark(painter, position, scheme):
     painter.setPen(QPen(QColor(scheme.ellipse), 1))
@@ -230,21 +241,34 @@ class Legend(QWidget):
         ("Tritan line", "tritan", DOT),
         ("Correct answer", "correct", None), ("Incorrect answer", "incorrect", None),
     )
-    ROW_HEIGHT = 24
+    TEXT_LEFT = 48  # room for the symbols
 
     def __init__(self):
         super().__init__()
-        self.setFixedSize(190, self.ROW_HEIGHT * len(self.ROWS) + 8)
+        self.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
+
+    def _row_height(self):
+        return max(24, self.fontMetrics().height() + 6)
+
+    def sizeHint(self):
+        """The size follows the font, which depends on the system."""
+        metrics = self.fontMetrics()
+        text_width = max(metrics.horizontalAdvance(text) for text, _, _ in self.ROWS)
+        return QSize(self.TEXT_LEFT + text_width + 8,
+                     self._row_height() * len(self.ROWS) + 8)
 
     def paintEvent(self, event):
         scheme = theme.current()
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        row_height = self._row_height()
         for i, (text, name, style) in enumerate(self.ROWS):
-            y = self.ROW_HEIGHT * (i + 0.5) + 4
+            y = row_height * (i + 0.5) + 4
             self._draw_symbol(painter, y, name, style, scheme)
             painter.setPen(QColor(scheme.text))
-            painter.drawText(QPointF(48, y + 5), text)
+            row = QRectF(self.TEXT_LEFT, y - row_height / 2,
+                         self.width() - self.TEXT_LEFT, row_height)
+            painter.drawText(row, Qt.AlignmentFlag.AlignVCenter, text)
         painter.end()
 
     @staticmethod
@@ -277,7 +301,9 @@ class GraphWindow(QDialog):
     def _side_column(self, help_label):
         view = self._view
         column = QVBoxLayout()
-        column.addWidget(Legend())
+        legend = Legend()
+        column.addWidget(legend)
+        width = max(190, legend.sizeHint().width())
         actions = (
             ("Fit the ellipse", view.fit_ellipse), ("Fit the gamut", view.fit_gamut),
             ("Fit everything", view.fit_all),
@@ -288,8 +314,10 @@ class GraphWindow(QDialog):
             button.setAutoDefault(False)
             button.clicked.connect(lambda _=False, a=action: self._change_view(a))
             column.addWidget(button)
+            width = max(width, button.sizeHint().width())
         column.addStretch(1)
-        help_label.setFixedWidth(190)
+        help_label.setFixedWidth(width)
+        help_label.setMinimumHeight(help_label.heightForWidth(width))
         column.addWidget(help_label)
         return column
 
