@@ -25,8 +25,8 @@ class DataPanel(QWidget):
         self._element = None
         self._title = QLabel()
         self._text = QTextBrowser()
-        self._numerical = QCheckBox("Show the numerical parameters")
-        self._numerical.toggled.connect(self.refresh)
+        self._details = QCheckBox("Show session details")
+        self._details.toggled.connect(self.refresh)
 
         self._common_bar, self._common_buttons = self._button_bar([
             ("Edit", self.edit_requested),
@@ -40,7 +40,7 @@ class DataPanel(QWidget):
         ])
         layout = QVBoxLayout(self)
         for widget in (self._title, self._common_bar, self._session_bar,
-                       self._numerical, self._text):
+                       self._details, self._text):
             layout.addWidget(widget)
         self.show_element(None)
 
@@ -68,7 +68,7 @@ class DataPanel(QWidget):
         is_session = self._element is not None and self._element.kind == SESSION
         self._common_bar.setVisible(self._element is not None)
         self._session_bar.setVisible(is_session)
-        self._numerical.setVisible(is_session)
+        self._details.setVisible(is_session)
         if self._element is None:
             self._title.setText("")
             self._text.setHtml(f"<p>{EMPTY_TEXT}</p>")
@@ -83,7 +83,7 @@ class DataPanel(QWidget):
     def _show_report(self):
         position = self._text.verticalScrollBar().value()
         self._text.setHtml(
-            describe(self._database, self._element, self._numerical.isChecked()))
+            describe(self._database, self._element, self._details.isChecked()))
         self._text.verticalScrollBar().setValue(position)
 
     def set_actions_enabled(self, enabled):
