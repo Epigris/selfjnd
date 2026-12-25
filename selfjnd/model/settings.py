@@ -16,7 +16,7 @@ ELLIPSE_NAMES = ("s_ellipse", "u_ellipse", "v_ellipse")
 def default_ellipse_priors():
     """Level A priors: independent normal distributions."""
     return {
-        "s_ellipse": Normal(log(0.006), 0.7),
+        "s_ellipse": Normal(log(0.6), 0.7),
         "u_ellipse": Normal(0.0, 0.6),
         "v_ellipse": Normal(0.0, 0.6),
     }
@@ -26,8 +26,8 @@ class SessionSettings:
     # Level A priors
     ellipse_priors: dict = field(default_factory=default_ellipse_priors)
     # Color space constants
-    k_LM: float = 1.0
-    k_S: float = 0.05
+    k_LM: float = 100
+    k_S: float = 5
     k_lum: float = 1.0
     # Plate geometry (degrees, except the relative radii)
     disk_diameter: float = 4.0
