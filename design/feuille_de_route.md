@@ -4,7 +4,7 @@
 
 - [`livrable.md`](livrable.md) : une page maximum ; décrit les objectifs du logiciel à distribuer ; quantités d'intérêt
 
-- `journal_des_decisions.md` : liste au fur et à mesure les choix auxquels on fait face seulement après la v0 ; contexte, options, décision, raison, raison du déclenchement d'une réouverture
+- [`journal_des_decisions.md`](journal_des_decisions.md) : liste au fur et à mesure les choix auxquels on fait face seulement après la v0 ; contexte, options, décision, raison, raison du déclenchement d'une réouverture
 
 - [`limites_connues.md`](limites_connues.md) : ce qu'on sait faux ou non mesuré
 
