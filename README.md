@@ -4,7 +4,7 @@ SelfJND is a planned open-source Python application that measures an individual'
 
 <p align="center">
   <img src="docs/images/illustration_ellipse.png" alt="Graph of a session: estimated discrimination ellipse, sampled ellipses and probes" width="600"><br>
-  <em>Illustration of a rendered ellipse and its uncertainties after 101 trials.</em>
+  <em>Rendered ellipse and its uncertainties after 101 trials.</em>
 </p>
 
 **Status: first prototype (v0).** It infers the three ellipse parameters and keeps all others fixed. This page describes the planned v1. There is no installer yet; to try the prototype from the source code:
