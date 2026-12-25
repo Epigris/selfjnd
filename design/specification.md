@@ -93,7 +93,7 @@ Pseudo-code de la construction d'un disque :
 - masque du disque = $`x^2+y^2 \le 1`$
 - masque du motif = intersection de $`x^2+y^2 \in [0.4^2;0.8^2]`$ et un des quadrants délimités par $`x^2=y^2`$ tiré uniformément
 - tirage des centres des pastilles uniformément : taille glouton bornée par une taille maximale et limitée par un écart avec les autres pastilles et le bord du disque ; On impose une limite dans le nombre de pastilles tirées à $`N_{tirages}`$ 
-- couleur des pastilles avec bruit de luminance : [quelle loi pour le bruit ? Peut-être multiplier chaque composante dans RGB linéaire, ou espace linéairement équivalent, par 1+\varepsilon avec \varepsilon uniforme entre -A et A]
+- couleur des pastilles avec bruit de luminance :
     - si son centre est dans le masque motif : couleur sonde
     - sinon, couleur de référence
 - couleur de référence sans bruit en dehors des pastilles et du disque
@@ -164,14 +164,14 @@ Pour chaque $`i \in \{1,\dots,N_\eta\}`$, l'état contient :
 #### Initialisation
 
 Pour chaque $`i \in \{1,\dots,N_\eta\}`$ :
-- On tire $`\eta_i \sim p(\eta)`$, sauf dans la version en ligne où on fixe $`N_\eta = 1`$ et $`{\eta_1 = \hat \eta}`$. [décrire les raisons de rejeter un tirage $`i`$, par exemple primaires alignées ou sortie du locus. Peut-être trouver des critères de refus de la session, par exemple s'il y a trop de rejets ?]
+- On tire $`\eta_i \sim p(\eta)`$, sauf dans la version en ligne où on fixe $`N_\eta = 1`$ et $`{\eta_1 = \hat \eta}`$.
 - On tire $`\phi_{i,j}`$ selon $`p(\phi)`$
 - On pose $`\log w_{i,j} = -\log N_\phi`$ et $`\Lambda_{i,j}=0`$
 
 #### Mise à jour après l'essai $`n`$
 
 Pour chaque $`i \in \{1,\dots,N_\eta\}`$ :
-- On calcule $`x'_{n,i} = \Pi \circ T_{\eta_i}(V_n)`$. On vérifie que $`x_{lum} > -k_{lum}`$ et sinon on passe au $`i`$ suivant [dire quoi faire concrètement des i problématiques en ligne et hors ligne]
+- On calcule $`x'_{n,i} = \Pi \circ T_{\eta_i}(V_n)`$. On vérifie que $`x_{lum} > -k_{lum}`$ et sinon on passe au $`i`$ suivant
 - Repondération :
     - On calcule $`l_{i,j} = l(\phi_{i,j};\eta_i,x'_{n,i},r_n)`$
     - On modifie $`\Lambda_{i,j} += l_{i,j}`$ et $`\log w_{i,j} += l_{i,j}`$
@@ -231,7 +231,7 @@ La procédure Psi utilise uniquement la propagation des incertitudes dans sa ver
     - On calcule $`V_{k,l} = Q\circ T_{\hat \eta}^{-1}\circ \iota(x'^{dem}_{k,l})`$
     - On calcule la sonde affichée $`{x'_{k,l} = \Pi \circ T_{\hat \eta}(V_{k,l})}`$
 - On retire les candidates dont $`V_{k,l}`$ est égal à $`(V_R^{ref}, V_G^{ref}, V_B^{ref})`$
-- On fusionne les candidates de même $`V_{k,l}`$ en gardant le plus petit $`\kappa`$ (et si égalité on prend le plus petit $`k`$). On note $`\mathcal C_n`$ l'ensemble obtenu. [dire quoi faire si C_n est vide]
+- On fusionne les candidates de même $`V_{k,l}`$ en gardant le plus petit $`\kappa`$ (et si égalité on prend le plus petit $`k`$). On note $`\mathcal C_n`$ l'ensemble obtenu.
 
 ### Valeur informative d'une candidate
 
@@ -362,7 +362,7 @@ Pour chaque flux, on donne l'usage suivi de l'indice ainsi que la description de
 - `quadrant` ; $`n`$ ; quadrant du motif
 - `dots` ; $`n`$ ; centres des pastilles puis bruit de luminance
 - `psi_particles` ; $`n`$ ; rééchantillonnage des $`N_{Psi}`$ particules
-- `psi_choice` ; $`n`$ ; choix uniforme dans $`\mathcal C_n`$ et départage des égalités [attention, par convention on doit choisir un tri de C_n, par exemple ordre lexicographique]
+- `psi_choice` ; $`n`$ ; choix uniforme dans $`\mathcal C_n`$ et départage des égalités
 - `online` ; aucun ; $`\phi_j`$ initiaux, rééchantillonnages, Metropolis-Hastings
 - `eta` ; $`R`$, $`i`$ ; $`\eta_i`$ acceptés et rejetés
 - `offline` ; $`R`$, $`i`$ ; $`\phi_{i,j}`$ initiaux, rééchantillonnages, Metropolis-Hastings
