@@ -38,6 +38,11 @@ This does not remove every source of error. The reported uncertainties are only 
 
 Discrimination ellipses are measured around a chosen reference color. During a session, the user looks at plates made of colored dots and indicates which of four positions contains a ring-shaped segment of a different color. Luminance noise is added to the dots to make brightness a less useful cue. An adaptive procedure (Psi) picks each new color to be as informative as possible given the previous answers.
 
+<p align="center">
+  <img src="docs/images/illustration_plate.png" alt="Plates made of colored dots, with a quarter of a ring in a different color" width="600"><br>
+  <em>Example plate with an orange-ish stimulus on a mid-grey reference color.</em>
+</p>
+
 Colors are modeled in a MacLeod–Boynton-type chromaticity diagram, derived from the Smith–Pokorny LMS space and adapted to each observer's own isoluminant plane. The three ellipse parameters are inferred with a sequential Monte Carlo algorithm. Uncertainty about the screen and the observer is propagated into the result, but is not itself updated by the answers.
 
 No measuring hardware is required: display gammas, screen resolution, viewing distance and individual isoluminance can be estimated within the application. All calibration parameters can also be entered manually.
