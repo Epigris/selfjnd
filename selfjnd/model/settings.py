@@ -40,7 +40,7 @@ class SessionSettings:
     border_width: float = 0.05
     border_luminance_ratio: float = 0.8
     # Course of a trial (seconds)
-    adaptation_duration: float = 5.0
+    adaptation_duration: float = 30.0
     max_display_duration: float = 8.0
     min_response_onset_interval: float = 1.0
     # Numerical parameters
