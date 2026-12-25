@@ -2,7 +2,14 @@
 
 SelfJND is a planned open-source Python application that measures an individual's color discrimination ellipses on a personal computer screen, with uncertainty propagation.
 
-**Status: in design.** There is no software to install yet. This page describes the planned v1. The first prototype (v0) will infer only the three ellipse parameters and keep all others fixed.
+**Status: first prototype (v0).** It infers the three ellipse parameters and keeps all others fixed. This page describes the planned v1. There is no installer yet; to try the prototype from the source code:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+python -m selfjnd
+```
 
 The [`design`](design/) folder contains the working documents, written in French, including the model specification, the interface requirements and the known limitations.
 
