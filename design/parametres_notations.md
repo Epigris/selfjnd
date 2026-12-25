@@ -54,7 +54,7 @@ Pente de la fonction psychométrique : $`\beta`$ `slope`, strictement positif, n
 
 On suppose les paramètres de l'ellipse indépendants au prior.
 
-Paramètre de taille : $`s`$ `s_ellipse`, réel, niveau A [définitif], [prior à définir sur des données réelles ; \mathcal N(\ln 0.006;0.7^2) par défaut]
+Paramètre de taille : $`s`$ `s_ellipse`, réel, niveau A [définitif], [prior à définir sur des données réelles ; \mathcal N(\ln 0.6;0.7^2) par défaut]
 
 Paramètre géométrique 1 : $`u`$ `u_ellipse`, réel, niveau A [définitif], [prior à définir, par défaut \mathcal N(0;0.6^2)]
 
@@ -66,8 +66,8 @@ Les paramètres de cette section ne doivent pas être confondus avec des paramè
 
 ### Paramètres de l'espace colorimétrique
 
-Constante de normalisation sur l'axe $`L-M`$ individuel : $`k_{L-M}`$ `k_LM`, strictement positif [à définir, peut-être 1]  
-Constante de normalisation sur l'axe $`S`$ individuel : $`k_S`$ `k_S`, strictement positif [à définir, peut-être 0.1]  
+Constante de normalisation sur l'axe $`L-M`$ individuel : $`k_{L-M}`$ `k_LM`, strictement positif [à définir, peut-être 100]  
+Constante de normalisation sur l'axe $`S`$ individuel : $`k_S`$ `k_S`, strictement positif [à définir, peut-être 5]  
 Constante de normalisation sur l'axe de luminance individuel : $`k_{lum}`$ `k_lum`, strictement positif [à définir, peut-être 1]
 
 ### Géométrie des plaquettes
