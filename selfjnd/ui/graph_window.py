@@ -18,7 +18,7 @@ from selfjnd.ui import theme
 from selfjnd.ui.labels import STATE_LABELS
 
 SAMPLE_ALPHA = 40  # opacity of the sampled objects, out of 255
-SCALE_RANGE = (10.0, 1e6)  # pixels per unit
+SCALE_RANGE = (0.1, 1e6)  # pixels per unit
 DASH = Qt.PenStyle.DashLine
 DOT = Qt.PenStyle.DotLine
 DASH_DOT = Qt.PenStyle.DashDotLine
