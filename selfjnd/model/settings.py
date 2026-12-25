@@ -27,7 +27,7 @@ class SessionSettings:
     ellipse_priors: dict = field(default_factory=default_ellipse_priors)
     # Color space constants
     k_LM: float = 1.0
-    k_S: float = 0.1
+    k_S: float = 0.05
     k_lum: float = 1.0
     # Plate geometry (degrees, except the relative radii)
     disk_diameter: float = 4.0
