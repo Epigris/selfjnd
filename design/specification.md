@@ -368,7 +368,3 @@ Pour chaque flux, on donne l'usage suivi de l'indice ainsi que la description de
 - `offline` ; $`R`$, $`i`$ ; $`\phi_{i,j}`$ initiaux, rééchantillonnages, Metropolis-Hastings
 - `plot` ; aucun ; échantillon de $`(\eta,\phi)`$ dans la représentation graphique
 - `simulated_response` ; $`n`$ ; réponse d'un observateur simulé [à venir pour les étapes de validation]
-
-## Références
-
-[à remplir, parler des travaux de Vos, Chopin, du CCT, etc.]
