@@ -16,7 +16,7 @@ python -m pip install -e .
 python -m selfjnd
 ```
 
-The [`design`](design/) folder contains the working documents, written in French, including the model specification, the interface requirements and the known limitations.
+The [`design`](design/) folder contains the working documents, written in French, including the model specification and the known limitations.
 
 ## What about uncharacterized screens?
 
