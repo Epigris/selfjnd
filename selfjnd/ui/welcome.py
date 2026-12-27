@@ -39,7 +39,7 @@ cannot be compared.</li>
 <h3>Warnings</h3>
 <ul>
 <li><b>SelfJND is not a medical device</b> and does not replace an examination.</li>
-<li><b>Sessions involve rapidly changing images and high-contrast patterns.</b> Do not use it if
+<li><b>Self-calibration procedures involve rapidly changing images and high-contrast patterns.</b> Do not use it if
 you are sensitive to them, for instance in case of photosensitive epilepsy.</li>
 </ul>
 
