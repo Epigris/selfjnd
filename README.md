@@ -57,7 +57,7 @@ Data is stored locally, organized as _screen profile → reference color → use
 ## Warnings
 
 - SelfJND is not a medical device.
-- Sessions involve rapidly changing images and high-contrast patterns.
+- Self-calibration procedures involve rapidly changing images and high-contrast patterns.
 
 ## License
 
